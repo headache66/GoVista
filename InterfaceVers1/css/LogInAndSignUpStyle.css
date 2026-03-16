@@ -1,0 +1,310 @@
+﻿body {
+    
+    padding: 0;
+    margin: 0;
+}
+
+html, * {
+    padding: 0;
+    margin: 0;
+}
+
+/*100vh = 695px*/
+.main-section {
+    height: 505px;
+    width: 100%;
+    padding: 90px 0 100px 0;
+    display: flex;
+    justify-content: center;
+    background-image: url("/img/bg3.jpg");
+    background-size: cover;
+}
+
+.container {
+    width: 1200px;
+    display: flex;
+    justify-content: center;
+}
+
+.sign-up-or-log-in-from {
+    width: 750px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    box-shadow: 15px 15px 20px 15px #363636;
+}
+
+
+.sign-up-form {
+    width: 350px;
+    padding: 30px 20px;
+    background-color: #fff;
+    border-radius: 15px 0 0 15px;
+}
+
+/*.sign-up-form .form-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}*/
+
+.sign-up-form h2 {
+    color: #55454e;
+    text-align: center;
+    font-size: 28px;
+}
+.sign-up-form hr {
+    color: #55454e;
+    border: 1px solid #55454e;
+    width: 250px;
+    padding: 0;
+    margin: 10px auto 20px auto;
+}
+
+.log-in-suggestion {
+    width: 310px;
+    padding: 150px 30px;
+    background-color: #55454e;
+    border-radius: 0 15px 15px 0;
+}
+
+.log-in-suggestion h2 {
+    color: #fff;
+    text-align: center;
+    font-size: 28px;
+}
+
+.log-in-suggestion hr {
+    color: #fff;
+    border: 1px solid #fff;
+    width: 250px;
+    padding: 0;
+    margin: 10px auto;
+}
+
+.log-in-suggestion p{
+    color: #fff;
+    font-weight: 400;
+    font-size: 16px;
+    max-width: 300px;
+    text-align: center;
+}
+
+.form-label {
+    background-color: #bdbdbd;
+    border: 4px solid #000;
+}
+
+.input-box {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+    align-items: center;
+}
+
+.form-textbox {
+    autocomplete: off;
+    outline: none;
+    width: 300px;
+    padding: 14px 15px 12px 15px;
+    border: 2px solid #bdbdbd;
+    border-radius: 300px;
+    background-color: #fff; /*
+    box-shadow: 0px -5px 5px 3px #bdbdbd inset;*/
+    color: #bdbdbd;
+    font-size: 16px;
+}
+
+::placeholder {
+    color: #bdbdbd;
+    font-size: 16px;
+}
+
+.form-textbox:focus {
+    outline: none;
+}
+
+.form-rev {
+    color: #bdbdbd;
+    font-size: 16px;
+    font-weight: 400;
+    padding: 0 0 0px 7px;
+}
+
+.form-rfv {
+    font-size: 26px;
+    color: #a80000;
+    padding: 10px 0px 0 10px;
+}
+
+.sign-up-form .button-box {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 0 0 20px 0;
+}
+
+.sign-up-form .form-button {
+    outline: none;
+    width: 200px;
+    padding: 14px 15px 12px 15px;
+    margin-top: 20px;
+    border: 2px solid #55454e;
+    border-radius: 300px;
+    background-color: #fff;
+    color: #55454e;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.7s;
+}
+
+.sign-up-form .form-button:hover {
+    scale: 110%;
+
+}
+
+.log-in-suggestion .form-button {
+    outline: none;
+    width: 200px;
+    padding: 14px 15px 12px 15px;
+    display: block;
+    margin: 20px auto;
+    border: 2px solid #fff;
+    border-radius: 300px;
+    background-color: #55454e;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.7s;
+}
+
+.log-in-suggestion .form-button:hover {
+    scale: 110%;
+}
+
+
+
+
+.log-in-form {
+    width: 350px;
+    padding: 110px 20px;
+    background-color: #fff;
+    border-radius: 15px 0 0 15px;
+}
+
+.log-in-form h2 {
+    color: #55454e;
+    text-align: center;
+    font-size: 28px;
+}
+.log-in-form hr {
+    color: #55454e;
+    border: 1px solid #55454e;
+    width: 250px;
+    padding: 0;
+    margin: 10px auto 20px auto;
+}
+
+.sign-up-suggestion {
+    width: 310px;
+    padding: 150px 30px;
+    background-color: #55454e;
+    border-radius: 0 15px 15px 0;
+}
+
+.sign-up-suggestion h2 {
+    color: #fff;
+    text-align: center;
+    font-size: 28px;
+}
+
+.sign-up-suggestion hr {
+    color: #fff;
+    border: 1px solid #fff;
+    width: 250px;
+    padding: 0;
+    margin: 10px auto;
+}
+
+.sign-up-suggestion p{
+    margin-top: 15px;
+    color: #fff;
+    font-weight: 400;
+    font-size: 16px;
+    max-width: 300px;
+    text-align: center;
+}
+
+
+.log-in-form .button-box {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 0 0 20px 0;
+}
+
+.log-in-form .form-button {
+    outline: none;
+    width: 200px;
+    padding: 14px 15px 12px 15px;
+    margin-top: 10px;
+    border: 2px solid #55454e;
+    border-radius: 300px;
+    background-color: #fff;
+    color: #55454e;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.7s;
+}
+
+.log-in-form .form-button:hover {
+    scale: 110%;
+
+}
+
+.sign-up-suggestion .form-button {
+    outline: none;
+    width: 200px;
+    padding: 14px 15px 12px 15px;
+    display: block;
+    margin: 20px auto;
+    border: 2px solid #fff;
+    border-radius: 300px;
+    background-color: #55454e;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.7s;
+}
+
+.sign-up-suggestion .form-button:hover {
+    scale: 110%;
+}
+
+.errormessage {
+    color: #bdbdbd;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+a {
+    display: block;
+    text-decoration: none;
+    width: 175px;
+    padding: 14px 15px 12px 15px;
+    border: 2px solid #fff;
+    border-radius: 300px;
+    background-color: transparent;
+    color: #fff;
+    font-size: 16.5px;
+    text-align: center;
+    margin: 15px auto;
+    cursor: pointer;
+    transition: 0.7s;
+}
+
+a:hover {
+    scale: 110%;
+
+}

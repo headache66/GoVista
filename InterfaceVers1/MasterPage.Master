@@ -1,0 +1,71 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="MasterPage.master.cs" Inherits="InterfaceVers1.MasterPage" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title></title>
+    <link rel="stylesheet" href="./css/MasterStyle.css">
+    <script src="https://kit.fontawesome.com/e77462d789.js" crossorigin="anonymous"></script>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+
+    
+</head>
+<body>
+
+    <div class="adm-but-box">
+        <a id="lnkAdmin"
+            runat="server"
+            href="AdminPage.aspx">Admin Page
+        </a>
+    </div>
+    <form id="form1" runat="server">
+        <asp:LinkButton 
+    ID="DummyPostBack" 
+    runat="server" 
+    Style="display:none" />
+        <div class="navbar">
+            <div class="container">
+                <div class="logo-container">
+                    <img src="./img/logo-1.png" />
+                </div>
+                <div class="nav-container">
+                    <a class="nav-a" href="HomePage.aspx#sec-1">Home</a>
+                    <a class="nav-a" href="CatalogPageVers2.aspx">Catalog</a>
+                    <a class="nav-a" href="HomePage.aspx#sec-2">About us</a>
+                   <%-- <a class="nav-a" href="SignUp.aspx">Sign Up</a>
+                    <a class="nav-a" href="LogInVers2.aspx">Log In</a>--%>
+                    <asp:LinkButton
+                        ID="btnSignup"
+                        runat="server"
+                        CssClass="nav-a"
+                        OnClick="btnSignup_Click">
+                        Sign Up
+                    </asp:LinkButton>
+                    <asp:LinkButton
+                        ID="btnLogin"
+                        runat="server"
+                        CssClass="nav-a"
+                        OnClick="btnLogin_Click">
+                        Log In
+                    </asp:LinkButton>
+                    <asp:LinkButton
+                        ID="btnLogout"
+                        runat="server"
+                        CssClass="nav-a"
+                        OnClick="btnLogout_Click">
+                        Log Out
+                    </asp:LinkButton>
+                </div>
+            </div>
+        </div>
+        <div>
+
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+
+        </div>
+    </form>
+</body>
+</html>

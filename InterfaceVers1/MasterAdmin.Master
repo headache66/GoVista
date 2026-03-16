@@ -1,0 +1,36 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="MasterAdmin.master.cs" Inherits="InterfaceVers1.MasterAdmin" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title>Admin</title>
+    <link rel="stylesheet" href="./css/MasterAdminStyle.css">
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    
+    <div class="admin-panel">
+        <div class="text-container">
+            <h4>Admin Panel</h4>
+        </div>
+        <div class="a-container">
+            <a href="AdminUsers.aspx">User</a>
+            <a href="AdminComment.aspx">Comment</a>
+            <a href="AdminCustomer.aspx">Customer</a>
+            <a href="AdminVisa.aspx">Visa</a>
+            <a href="AdminEvent.aspx">Event</a>
+            <a href="AdminConcert.aspx">Concert</a>
+            <a href="AdminQuestRoom.aspx">Quest Room</a>
+            <a href="AdminPlace.aspx">Place</a>
+        </div>
+    </div>
+    <div class="form-container">
+        <form id="form1" runat="server">
+            <asp:ContentPlaceHolder ID="MainPlaceHolder" runat="server">
+            </asp:ContentPlaceHolder>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "ProjectVers1\\ProjectVers1.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "InterfaceVers1\\InterfaceVers1.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

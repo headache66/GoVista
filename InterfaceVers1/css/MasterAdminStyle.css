@@ -1,0 +1,348 @@
+﻿body {
+    padding: 0;
+    margin: 0;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    background: #fff;
+}
+
+.stick {
+    width: 1000px;
+    border: 1px solid #000;
+    position: absolute;
+    margin-top: 100px;
+}
+
+html, * {
+    scroll-behavior: smooth;
+    padding: 0;
+    margin: 0;
+}
+
+.admin-panel {
+    width: 200px;
+    padding: 0 5px;
+    position: fixed;
+    height: 100vh;
+    background-color: #4c3341;
+}
+
+.a-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.a-container a {
+    display: block;
+    width: 170px;
+    font-size: 18px;
+    padding: 13px 15px;
+    margin: 2.5px 0;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.7s;
+    border-radius: 3px;
+    text-decoration: none;
+}
+
+.a-container a:hover {
+    background-color: #61555c;
+}
+
+.a-container .a-active {
+    background-color: #61555c;
+}
+
+.text-container {
+    padding: 20px 0;
+}
+
+.text-container h4 {
+    color: #fff;
+    font-size: 24px;
+    font-weight: 500;
+    margin-left: 20px;
+}
+
+.form-container {
+    padding: 20px 20px 0 230px;
+}
+
+form {
+    width: 100%;
+    display: block;
+}
+
+form .container {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+}
+
+.add-block {
+    height: min-content;
+    padding: 20px 20px 10px 20px;
+    border: 1px solid #55454e;
+    border-radius: 5px;
+    background: #55454e;
+    color: #fff;
+    position: fixed;
+}
+
+.add-block h3 {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 500;
+    padding: 0;
+    margin: 0 0 5px 0;
+}
+
+.add-block hr {
+    border: 1.5px solid №ааа;
+    width: 340px;
+    padding: 0;
+    margin: auto;
+    margin-bottom: 5px;
+}
+
+.add-block .input-box {
+    width: 100%;
+    margin: 0 0 5px 0;
+    display: flex;
+    flex-direction: column;
+    /*justify-content: space-between;
+    align-items: center;*/
+}
+
+.input-box-3-in-line {
+    width: 310px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.input-box-3-in-line .input-box {
+    width: 75px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-box-3-in-line .input-box .input {
+    width: 75px;
+}
+
+.input-box-2-in-line {
+    width: 310px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.input-box-2-in-line .input-box {
+    width: 133px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-box-2-in-line .input-box .input {
+    width: 133px;
+}
+
+.input-box-2-in-line .input-box h5 {
+    width: 140px;
+}
+
+.input-comment {
+    resize: none;
+}
+
+ h5  {
+    font-size: 16px;
+    font-weight: 500;
+    padding: 5px 0 5px 0;
+    display: block;
+}
+
+.add-block .input {
+    width: 310px;
+    padding: 6px 15px;
+    background-color: #fff;
+    border: 1px solid #fff;
+    color: #4c3341;
+    border-radius: 3px;
+    font-size: 16px;
+}
+
+
+.add-block .input:focus {
+    outline: none;
+}
+
+.add-block .button {
+    font-size: 16px;
+    display: block;
+    margin: auto;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    padding: 12px 50px 10px 50px;
+    border: 1px solid #fff;
+    border-radius: 5px;
+    color: #fff;
+    background-color: transparent;
+    cursor: pointer;
+    
+}
+
+.show-block {
+    width: 100%;
+    padding: 0 20px 0 0;
+}
+
+.show-block h3 {
+    text-align: left;
+    color: #55454e;
+    font-size: 24px;
+    font-weight: 500;
+    padding: 0;
+    margin: 0 0 5px 0;
+}
+
+.show-block hr {
+    border: 1.5px solid #4c3341;
+    width: 360px;
+    padding: 0;
+    margin: 0;
+    margin-bottom: 20px;
+}
+
+
+.show-block .content-card {
+    border: 1px solid #55454e;
+    border-radius: 5px;
+    margin: 10px 0;
+    padding: 10px 15px;
+    width: 330px;
+}
+
+.show-block p {
+    font-size: 16px;
+    padding: 5px 0;
+    color: #55454e;
+}
+
+.show-block .content-card .image {
+    width: 330px;
+    border-radius: 5px;
+    margin: 5px 0;
+}
+
+.show-block .button-box {
+    display: flex;
+    justify-content: space-between;
+    width: 300px;
+    margin: auto;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.show-block .button {
+    text-decoration: none;
+    font-size: 16px;
+    display: block;
+    padding: 10px 50px 10px 50px;
+    border: 1px solid #fff;
+    border-radius: 5px;
+    color: #fff;
+    background-color: #55454e;
+    cursor: pointer;
+    width: min-content;
+}
+
+.edit-block {
+    border: 1px solid #55454e;
+    position: fixed;
+    top: 20px;
+    margin-left: 380px;
+    height: min-content;
+    padding: 20px 20px 10px 20px;
+    border-radius: 5px;
+    background: #fff;
+    color: #4c3341;
+}
+
+.edit-block h3 {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 500;
+    padding: 0;
+    margin: 0 0 5px 0;
+}
+
+.edit-block hr {
+    border: 1.5px solid #55454e;
+    width: 340px;
+    padding: 0;
+    margin:  auto;
+    margin-bottom: 5px;
+}
+
+.edit-block .input-box {
+    margin: 0 0 5px 0;
+    display: flex;
+    flex-direction: column;
+    /*justify-content: space-between;
+    align-items: center;*/
+}
+/*.edit-block h5 {
+    font-size: 16px;
+    font-weight: 500;
+    padding: 5px 0 5px 0;
+    display: block;
+}*/
+
+.edit-block .input {
+    width: 310px;
+    padding: 6px 15px;
+    background-color: #fff;
+    border: 1px solid #55454e;
+    color: #4c3341;
+    border-radius: 3px;
+    font-size: 16px;
+}
+
+.edit-block .image {
+    width: 340px;
+    border-radius: 5px;
+    margin: 0 0 -10px 0;
+    max-height: 200px;
+    object-fit: cover;
+}
+
+
+.edit-block .input:focus {
+    outline: none;
+}
+
+.edit-block .but-box {
+    width: min-content;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+.edit-block .button {
+    font-size: 16px;
+    display: block;
+    margin: 10px 11px 10px 11px;
+    padding: 13px 50px 10px 50px;
+    border: 1px solid #fff;
+    border-radius: 5px;
+    color: #fff;
+    background-color: #55454e;
+    cursor: pointer;
+    
+}
+
+.m-h-170px {
+    max-height: 170px !important;
+}
+

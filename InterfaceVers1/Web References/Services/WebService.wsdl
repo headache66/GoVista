@@ -1,0 +1,2180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="http://tempuri.org/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="GetFirstUser">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetFirstUserResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetFirstUserResult" type="tns:MyUser" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="MyUser">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="UserId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="UserPermission" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserNick" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserPassword" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserEmail" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserPhoneNum" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetUserById">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="id" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserByIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUserByIdResult" type="tns:MyUser" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserByEmail">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="email" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUserByEmailResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUserByEmailResult" type="tns:MyUser" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTheUsers">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetTheUsersResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTheUsersResult" type="tns:ArrayOfMyUser" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfMyUser">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="MyUser" nillable="true" type="tns:MyUser" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="AddUser">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserNick" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserPassword" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserEmail" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserPhoneNum" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="UserPermission" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddUserResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AddUserResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LogIn">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserEmail" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserPassword" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LogInResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LogInResult" type="tns:MyUser" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateUser">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UserId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserNick" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserPassword" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserEmail" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserPhoneNum" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="UserPermission" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateUserResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateUserResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteUser">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UserId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteUserResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteUserResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAdminPermission">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UserId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAdminPermissionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAdminPermissionResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomerById">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="id" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomerByIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCustomerByIdResult" type="tns:Customer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="Customer">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="CustomerId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="CustomerFName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CustomerLName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CustomerAdress" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="UserId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="CustomerPassport" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetTheCustomers">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetTheCustomersResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTheCustomersResult" type="tns:ArrayOfCustomer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfCustomer">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Customer" nillable="true" type="tns:Customer" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetCustomerByUserId">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UserId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomerByUserIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCustomerByUserIdResult" type="tns:Customer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddCustomer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerFName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerLName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerAdress" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="UserId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerPassport" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddCustomerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AddCustomerResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateCustomer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CustomerId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerFName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerLName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerAdress" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="UserId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerPassport" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateCustomerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateCustomerResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteCustomer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CustomerId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteCustomerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteCustomerResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPlaceById">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="PlaceId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPlaceByIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPlaceByIdResult" type="tns:Place" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="Place">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="PlaceId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="PlaceCity" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PlaceAdress" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PlaceContacts" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PlaceImage" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetThePlaces">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetThePlacesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetThePlacesResult" type="tns:ArrayOfPlace" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfPlace">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Place" nillable="true" type="tns:Place" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="AddPlace">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PlaceCity" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PlaceAdress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PlaceContacts" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PlaceImage" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddPlaceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AddPlaceResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdatePlace">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="PlaceId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="PlaceCity" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PlaceAdress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PlaceContacts" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PlaceImage" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdatePlaceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdatePlaceResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeletePlace">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="PlaceId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeletePlaceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeletePlaceResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetVisaById">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="VisaId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetVisaByIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetVisaByIdResult" type="tns:Visa" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="Visa">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="VisaId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="VisaCardNum" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="VisaCardDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="CustomerId" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetTheVisas">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetTheVisasResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTheVisasResult" type="tns:ArrayOfVisa" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfVisa">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Visa" nillable="true" type="tns:Visa" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="AddVisa">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="VisaCardNum" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="VisaCardDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="CustomerId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddVisaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AddVisaResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateVisa">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="VisaId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="VisaCardNum" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="VisaCardDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="CustomerId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateVisaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateVisaResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteVisa">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="VisaId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteVisaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteVisaResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEventById">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="EventId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEventByIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetEventByIdResult" type="tns:Event" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="Event">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="EventId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="EventName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="EventPrice" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="PlaceId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="EventDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="EventDescription" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EventImage" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetTheEvents">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetTheEventsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTheEventsResult" type="tns:ArrayOfEvent" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfEvent">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Event" nillable="true" type="tns:Event" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetEventsConcertsQRs">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetEventsConcertsQRsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetEventsConcertsQRsResult" type="tns:ArrayOfEvent" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddEvent">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EventName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventPrice" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="PlaceId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventDate" type="s:dateTime" />
+            <s:element minOccurs="0" maxOccurs="1" name="EventDescription" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EventImage" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddEventResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AddEventResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateEvent">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="EventId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="EventName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventPrice" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="PlaceId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventDate" type="s:dateTime" />
+            <s:element minOccurs="0" maxOccurs="1" name="EventDescription" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EventImage" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateEventResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateEventResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteEvent">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="EventId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteEventResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteEventResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetConcertById">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="EventId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetConcertByIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetConcertByIdResult" type="tns:Concert" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="Concert">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Event">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="1" name="ConcertPerformer" type="s:string" />
+              <s:element minOccurs="1" maxOccurs="1" name="ConcertAmountOfTickets" type="s:int" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="GetTheConcerts">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetTheConcertsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTheConcertsResult" type="tns:ArrayOfConcert" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfConcert">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Concert" nillable="true" type="tns:Concert" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="AddConcert">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EventName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventPrice" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="PlaceId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventDate" type="s:dateTime" />
+            <s:element minOccurs="0" maxOccurs="1" name="EventDescription" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EventImage" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ConcertPerformer" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="ConcertAmountOfTickets" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddConcertResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AddConcertResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateConcert">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="EventId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="EventName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventPrice" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="PlaceId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventDate" type="s:dateTime" />
+            <s:element minOccurs="0" maxOccurs="1" name="EventDescription" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EventImage" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ConcertPerformer" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="ConcertAmountOfTickets" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateConcertResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateConcertResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteConcert">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="EventId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteConcertResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteConcertResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetQuestRoomById">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="EventId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetQuestRoomByIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetQuestRoomByIdResult" type="tns:QuestRoom" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="QuestRoom">
+        <s:complexContent mixed="false">
+          <s:extension base="tns:Event">
+            <s:sequence>
+              <s:element minOccurs="1" maxOccurs="1" name="QRAgeMin" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="QRAgeMax" type="s:int" />
+              <s:element minOccurs="1" maxOccurs="1" name="Available" type="s:boolean" />
+            </s:sequence>
+          </s:extension>
+        </s:complexContent>
+      </s:complexType>
+      <s:element name="GetTheQuestRooms">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetTheQuestRoomsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTheQuestRoomsResult" type="tns:ArrayOfQuestRoom" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfQuestRoom">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="QuestRoom" nillable="true" type="tns:QuestRoom" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetTheQuestRoomsDTO">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetTheQuestRoomsDTOResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTheQuestRoomsDTOResult" type="tns:ArrayOfQuestRoomDto" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfQuestRoomDto">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="QuestRoomDto" nillable="true" type="tns:QuestRoomDto" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="QuestRoomDto">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="EventId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="EventName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="EventPrice" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="PlaceId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="EventDate" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="EventDescription" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EventImage" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="QRAgeMin" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="QRAgeMax" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Available" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="AddQuestRoom">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EventName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventPrice" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="PlaceId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventDate" type="s:dateTime" />
+            <s:element minOccurs="0" maxOccurs="1" name="EventDescription" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EventImage" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="QRAgeMin" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="QRAgeMax" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="Available" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddQuestRoomResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AddQuestRoomResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateQuestRoom">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="EventId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="EventName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventPrice" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="PlaceId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventDate" type="s:dateTime" />
+            <s:element minOccurs="0" maxOccurs="1" name="EventDescription" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EventImage" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="QRAgeMin" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="QRAgeMax" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="Available" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateQuestRoomResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateQuestRoomResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteQuestRoom">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="EventId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteQuestRoomResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteQuestRoomResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCommentById">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CommentId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCommentByIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCommentByIdResult" type="tns:Comment" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="Comment">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="CommentId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CommentDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="UserId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="CommentContent" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CommentStars" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="EventId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ConcertId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="QRId" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetTheComments">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetTheCommentsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTheCommentsResult" type="tns:ArrayOfComment" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfComment">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Comment" nillable="true" type="tns:Comment" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="AddComment">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CommentDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="UserId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="CommentContent" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="CommentStars" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="ConcertId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="QRId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddCommentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AddCommentResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateComment">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CommentId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="CommentDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="UserId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="CommentContent" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="CommentStars" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="ConcertId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="QRId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateCommentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateCommentResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteComment">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CommentId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteCommentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteCommentResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetFirstUserSoapIn">
+    <wsdl:part name="parameters" element="tns:GetFirstUser" />
+  </wsdl:message>
+  <wsdl:message name="GetFirstUserSoapOut">
+    <wsdl:part name="parameters" element="tns:GetFirstUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUserByIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUserById" />
+  </wsdl:message>
+  <wsdl:message name="GetUserByIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUserByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUserByEmailSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUserByEmail" />
+  </wsdl:message>
+  <wsdl:message name="GetUserByEmailSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUserByEmailResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTheUsersSoapIn">
+    <wsdl:part name="parameters" element="tns:GetTheUsers" />
+  </wsdl:message>
+  <wsdl:message name="GetTheUsersSoapOut">
+    <wsdl:part name="parameters" element="tns:GetTheUsersResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddUserSoapIn">
+    <wsdl:part name="parameters" element="tns:AddUser" />
+  </wsdl:message>
+  <wsdl:message name="AddUserSoapOut">
+    <wsdl:part name="parameters" element="tns:AddUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="LogInSoapIn">
+    <wsdl:part name="parameters" element="tns:LogIn" />
+  </wsdl:message>
+  <wsdl:message name="LogInSoapOut">
+    <wsdl:part name="parameters" element="tns:LogInResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateUserSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateUser" />
+  </wsdl:message>
+  <wsdl:message name="UpdateUserSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteUserSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteUser" />
+  </wsdl:message>
+  <wsdl:message name="DeleteUserSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAdminPermissionSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAdminPermission" />
+  </wsdl:message>
+  <wsdl:message name="GetAdminPermissionSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAdminPermissionResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerByIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCustomerById" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerByIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCustomerByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTheCustomersSoapIn">
+    <wsdl:part name="parameters" element="tns:GetTheCustomers" />
+  </wsdl:message>
+  <wsdl:message name="GetTheCustomersSoapOut">
+    <wsdl:part name="parameters" element="tns:GetTheCustomersResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerByUserIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCustomerByUserId" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerByUserIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCustomerByUserIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddCustomerSoapIn">
+    <wsdl:part name="parameters" element="tns:AddCustomer" />
+  </wsdl:message>
+  <wsdl:message name="AddCustomerSoapOut">
+    <wsdl:part name="parameters" element="tns:AddCustomerResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateCustomerSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateCustomer" />
+  </wsdl:message>
+  <wsdl:message name="UpdateCustomerSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateCustomerResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteCustomerSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteCustomer" />
+  </wsdl:message>
+  <wsdl:message name="DeleteCustomerSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteCustomerResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPlaceByIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPlaceById" />
+  </wsdl:message>
+  <wsdl:message name="GetPlaceByIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPlaceByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetThePlacesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetThePlaces" />
+  </wsdl:message>
+  <wsdl:message name="GetThePlacesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetThePlacesResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddPlaceSoapIn">
+    <wsdl:part name="parameters" element="tns:AddPlace" />
+  </wsdl:message>
+  <wsdl:message name="AddPlaceSoapOut">
+    <wsdl:part name="parameters" element="tns:AddPlaceResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdatePlaceSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdatePlace" />
+  </wsdl:message>
+  <wsdl:message name="UpdatePlaceSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdatePlaceResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeletePlaceSoapIn">
+    <wsdl:part name="parameters" element="tns:DeletePlace" />
+  </wsdl:message>
+  <wsdl:message name="DeletePlaceSoapOut">
+    <wsdl:part name="parameters" element="tns:DeletePlaceResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetVisaByIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetVisaById" />
+  </wsdl:message>
+  <wsdl:message name="GetVisaByIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetVisaByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTheVisasSoapIn">
+    <wsdl:part name="parameters" element="tns:GetTheVisas" />
+  </wsdl:message>
+  <wsdl:message name="GetTheVisasSoapOut">
+    <wsdl:part name="parameters" element="tns:GetTheVisasResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddVisaSoapIn">
+    <wsdl:part name="parameters" element="tns:AddVisa" />
+  </wsdl:message>
+  <wsdl:message name="AddVisaSoapOut">
+    <wsdl:part name="parameters" element="tns:AddVisaResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateVisaSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateVisa" />
+  </wsdl:message>
+  <wsdl:message name="UpdateVisaSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateVisaResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteVisaSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteVisa" />
+  </wsdl:message>
+  <wsdl:message name="DeleteVisaSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteVisaResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetEventByIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetEventById" />
+  </wsdl:message>
+  <wsdl:message name="GetEventByIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetEventByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTheEventsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetTheEvents" />
+  </wsdl:message>
+  <wsdl:message name="GetTheEventsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetTheEventsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetEventsConcertsQRsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetEventsConcertsQRs" />
+  </wsdl:message>
+  <wsdl:message name="GetEventsConcertsQRsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetEventsConcertsQRsResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddEventSoapIn">
+    <wsdl:part name="parameters" element="tns:AddEvent" />
+  </wsdl:message>
+  <wsdl:message name="AddEventSoapOut">
+    <wsdl:part name="parameters" element="tns:AddEventResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateEventSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateEvent" />
+  </wsdl:message>
+  <wsdl:message name="UpdateEventSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateEventResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteEventSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteEvent" />
+  </wsdl:message>
+  <wsdl:message name="DeleteEventSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteEventResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetConcertByIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetConcertById" />
+  </wsdl:message>
+  <wsdl:message name="GetConcertByIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetConcertByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTheConcertsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetTheConcerts" />
+  </wsdl:message>
+  <wsdl:message name="GetTheConcertsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetTheConcertsResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddConcertSoapIn">
+    <wsdl:part name="parameters" element="tns:AddConcert" />
+  </wsdl:message>
+  <wsdl:message name="AddConcertSoapOut">
+    <wsdl:part name="parameters" element="tns:AddConcertResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateConcertSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateConcert" />
+  </wsdl:message>
+  <wsdl:message name="UpdateConcertSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateConcertResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteConcertSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteConcert" />
+  </wsdl:message>
+  <wsdl:message name="DeleteConcertSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteConcertResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetQuestRoomByIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetQuestRoomById" />
+  </wsdl:message>
+  <wsdl:message name="GetQuestRoomByIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetQuestRoomByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTheQuestRoomsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetTheQuestRooms" />
+  </wsdl:message>
+  <wsdl:message name="GetTheQuestRoomsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetTheQuestRoomsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTheQuestRoomsDTOSoapIn">
+    <wsdl:part name="parameters" element="tns:GetTheQuestRoomsDTO" />
+  </wsdl:message>
+  <wsdl:message name="GetTheQuestRoomsDTOSoapOut">
+    <wsdl:part name="parameters" element="tns:GetTheQuestRoomsDTOResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddQuestRoomSoapIn">
+    <wsdl:part name="parameters" element="tns:AddQuestRoom" />
+  </wsdl:message>
+  <wsdl:message name="AddQuestRoomSoapOut">
+    <wsdl:part name="parameters" element="tns:AddQuestRoomResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateQuestRoomSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateQuestRoom" />
+  </wsdl:message>
+  <wsdl:message name="UpdateQuestRoomSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateQuestRoomResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteQuestRoomSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteQuestRoom" />
+  </wsdl:message>
+  <wsdl:message name="DeleteQuestRoomSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteQuestRoomResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCommentByIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCommentById" />
+  </wsdl:message>
+  <wsdl:message name="GetCommentByIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCommentByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTheCommentsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetTheComments" />
+  </wsdl:message>
+  <wsdl:message name="GetTheCommentsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetTheCommentsResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddCommentSoapIn">
+    <wsdl:part name="parameters" element="tns:AddComment" />
+  </wsdl:message>
+  <wsdl:message name="AddCommentSoapOut">
+    <wsdl:part name="parameters" element="tns:AddCommentResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateCommentSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateComment" />
+  </wsdl:message>
+  <wsdl:message name="UpdateCommentSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateCommentResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteCommentSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteComment" />
+  </wsdl:message>
+  <wsdl:message name="DeleteCommentSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteCommentResponse" />
+  </wsdl:message>
+  <wsdl:portType name="WebServiceSoap">
+    <wsdl:operation name="GetFirstUser">
+      <wsdl:input message="tns:GetFirstUserSoapIn" />
+      <wsdl:output message="tns:GetFirstUserSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserById">
+      <wsdl:input message="tns:GetUserByIdSoapIn" />
+      <wsdl:output message="tns:GetUserByIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserByEmail">
+      <wsdl:input message="tns:GetUserByEmailSoapIn" />
+      <wsdl:output message="tns:GetUserByEmailSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTheUsers">
+      <wsdl:input message="tns:GetTheUsersSoapIn" />
+      <wsdl:output message="tns:GetTheUsersSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddUser">
+      <wsdl:input message="tns:AddUserSoapIn" />
+      <wsdl:output message="tns:AddUserSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LogIn">
+      <wsdl:input message="tns:LogInSoapIn" />
+      <wsdl:output message="tns:LogInSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUser">
+      <wsdl:input message="tns:UpdateUserSoapIn" />
+      <wsdl:output message="tns:UpdateUserSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteUser">
+      <wsdl:input message="tns:DeleteUserSoapIn" />
+      <wsdl:output message="tns:DeleteUserSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAdminPermission">
+      <wsdl:input message="tns:GetAdminPermissionSoapIn" />
+      <wsdl:output message="tns:GetAdminPermissionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerById">
+      <wsdl:input message="tns:GetCustomerByIdSoapIn" />
+      <wsdl:output message="tns:GetCustomerByIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTheCustomers">
+      <wsdl:input message="tns:GetTheCustomersSoapIn" />
+      <wsdl:output message="tns:GetTheCustomersSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerByUserId">
+      <wsdl:input message="tns:GetCustomerByUserIdSoapIn" />
+      <wsdl:output message="tns:GetCustomerByUserIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddCustomer">
+      <wsdl:input message="tns:AddCustomerSoapIn" />
+      <wsdl:output message="tns:AddCustomerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCustomer">
+      <wsdl:input message="tns:UpdateCustomerSoapIn" />
+      <wsdl:output message="tns:UpdateCustomerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCustomer">
+      <wsdl:input message="tns:DeleteCustomerSoapIn" />
+      <wsdl:output message="tns:DeleteCustomerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPlaceById">
+      <wsdl:input message="tns:GetPlaceByIdSoapIn" />
+      <wsdl:output message="tns:GetPlaceByIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetThePlaces">
+      <wsdl:input message="tns:GetThePlacesSoapIn" />
+      <wsdl:output message="tns:GetThePlacesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddPlace">
+      <wsdl:input message="tns:AddPlaceSoapIn" />
+      <wsdl:output message="tns:AddPlaceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePlace">
+      <wsdl:input message="tns:UpdatePlaceSoapIn" />
+      <wsdl:output message="tns:UpdatePlaceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeletePlace">
+      <wsdl:input message="tns:DeletePlaceSoapIn" />
+      <wsdl:output message="tns:DeletePlaceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetVisaById">
+      <wsdl:input message="tns:GetVisaByIdSoapIn" />
+      <wsdl:output message="tns:GetVisaByIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTheVisas">
+      <wsdl:input message="tns:GetTheVisasSoapIn" />
+      <wsdl:output message="tns:GetTheVisasSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddVisa">
+      <wsdl:input message="tns:AddVisaSoapIn" />
+      <wsdl:output message="tns:AddVisaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateVisa">
+      <wsdl:input message="tns:UpdateVisaSoapIn" />
+      <wsdl:output message="tns:UpdateVisaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteVisa">
+      <wsdl:input message="tns:DeleteVisaSoapIn" />
+      <wsdl:output message="tns:DeleteVisaSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEventById">
+      <wsdl:input message="tns:GetEventByIdSoapIn" />
+      <wsdl:output message="tns:GetEventByIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTheEvents">
+      <wsdl:input message="tns:GetTheEventsSoapIn" />
+      <wsdl:output message="tns:GetTheEventsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEventsConcertsQRs">
+      <wsdl:input message="tns:GetEventsConcertsQRsSoapIn" />
+      <wsdl:output message="tns:GetEventsConcertsQRsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddEvent">
+      <wsdl:input message="tns:AddEventSoapIn" />
+      <wsdl:output message="tns:AddEventSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateEvent">
+      <wsdl:input message="tns:UpdateEventSoapIn" />
+      <wsdl:output message="tns:UpdateEventSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteEvent">
+      <wsdl:input message="tns:DeleteEventSoapIn" />
+      <wsdl:output message="tns:DeleteEventSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetConcertById">
+      <wsdl:input message="tns:GetConcertByIdSoapIn" />
+      <wsdl:output message="tns:GetConcertByIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTheConcerts">
+      <wsdl:input message="tns:GetTheConcertsSoapIn" />
+      <wsdl:output message="tns:GetTheConcertsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddConcert">
+      <wsdl:input message="tns:AddConcertSoapIn" />
+      <wsdl:output message="tns:AddConcertSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateConcert">
+      <wsdl:input message="tns:UpdateConcertSoapIn" />
+      <wsdl:output message="tns:UpdateConcertSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteConcert">
+      <wsdl:input message="tns:DeleteConcertSoapIn" />
+      <wsdl:output message="tns:DeleteConcertSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetQuestRoomById">
+      <wsdl:input message="tns:GetQuestRoomByIdSoapIn" />
+      <wsdl:output message="tns:GetQuestRoomByIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTheQuestRooms">
+      <wsdl:input message="tns:GetTheQuestRoomsSoapIn" />
+      <wsdl:output message="tns:GetTheQuestRoomsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTheQuestRoomsDTO">
+      <wsdl:input message="tns:GetTheQuestRoomsDTOSoapIn" />
+      <wsdl:output message="tns:GetTheQuestRoomsDTOSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddQuestRoom">
+      <wsdl:input message="tns:AddQuestRoomSoapIn" />
+      <wsdl:output message="tns:AddQuestRoomSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateQuestRoom">
+      <wsdl:input message="tns:UpdateQuestRoomSoapIn" />
+      <wsdl:output message="tns:UpdateQuestRoomSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteQuestRoom">
+      <wsdl:input message="tns:DeleteQuestRoomSoapIn" />
+      <wsdl:output message="tns:DeleteQuestRoomSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCommentById">
+      <wsdl:input message="tns:GetCommentByIdSoapIn" />
+      <wsdl:output message="tns:GetCommentByIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTheComments">
+      <wsdl:input message="tns:GetTheCommentsSoapIn" />
+      <wsdl:output message="tns:GetTheCommentsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddComment">
+      <wsdl:input message="tns:AddCommentSoapIn" />
+      <wsdl:output message="tns:AddCommentSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateComment">
+      <wsdl:input message="tns:UpdateCommentSoapIn" />
+      <wsdl:output message="tns:UpdateCommentSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteComment">
+      <wsdl:input message="tns:DeleteCommentSoapIn" />
+      <wsdl:output message="tns:DeleteCommentSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="WebServiceSoap" type="tns:WebServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetFirstUser">
+      <soap:operation soapAction="http://tempuri.org/GetFirstUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserById">
+      <soap:operation soapAction="http://tempuri.org/GetUserById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserByEmail">
+      <soap:operation soapAction="http://tempuri.org/GetUserByEmail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTheUsers">
+      <soap:operation soapAction="http://tempuri.org/GetTheUsers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddUser">
+      <soap:operation soapAction="http://tempuri.org/AddUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LogIn">
+      <soap:operation soapAction="http://tempuri.org/LogIn" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUser">
+      <soap:operation soapAction="http://tempuri.org/UpdateUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteUser">
+      <soap:operation soapAction="http://tempuri.org/DeleteUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAdminPermission">
+      <soap:operation soapAction="http://tempuri.org/GetAdminPermission" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerById">
+      <soap:operation soapAction="http://tempuri.org/GetCustomerById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTheCustomers">
+      <soap:operation soapAction="http://tempuri.org/GetTheCustomers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerByUserId">
+      <soap:operation soapAction="http://tempuri.org/GetCustomerByUserId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddCustomer">
+      <soap:operation soapAction="http://tempuri.org/AddCustomer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCustomer">
+      <soap:operation soapAction="http://tempuri.org/UpdateCustomer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCustomer">
+      <soap:operation soapAction="http://tempuri.org/DeleteCustomer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlaceById">
+      <soap:operation soapAction="http://tempuri.org/GetPlaceById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetThePlaces">
+      <soap:operation soapAction="http://tempuri.org/GetThePlaces" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddPlace">
+      <soap:operation soapAction="http://tempuri.org/AddPlace" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePlace">
+      <soap:operation soapAction="http://tempuri.org/UpdatePlace" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeletePlace">
+      <soap:operation soapAction="http://tempuri.org/DeletePlace" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVisaById">
+      <soap:operation soapAction="http://tempuri.org/GetVisaById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTheVisas">
+      <soap:operation soapAction="http://tempuri.org/GetTheVisas" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddVisa">
+      <soap:operation soapAction="http://tempuri.org/AddVisa" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateVisa">
+      <soap:operation soapAction="http://tempuri.org/UpdateVisa" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteVisa">
+      <soap:operation soapAction="http://tempuri.org/DeleteVisa" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEventById">
+      <soap:operation soapAction="http://tempuri.org/GetEventById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTheEvents">
+      <soap:operation soapAction="http://tempuri.org/GetTheEvents" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEventsConcertsQRs">
+      <soap:operation soapAction="http://tempuri.org/GetEventsConcertsQRs" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddEvent">
+      <soap:operation soapAction="http://tempuri.org/AddEvent" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateEvent">
+      <soap:operation soapAction="http://tempuri.org/UpdateEvent" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteEvent">
+      <soap:operation soapAction="http://tempuri.org/DeleteEvent" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetConcertById">
+      <soap:operation soapAction="http://tempuri.org/GetConcertById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTheConcerts">
+      <soap:operation soapAction="http://tempuri.org/GetTheConcerts" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddConcert">
+      <soap:operation soapAction="http://tempuri.org/AddConcert" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateConcert">
+      <soap:operation soapAction="http://tempuri.org/UpdateConcert" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteConcert">
+      <soap:operation soapAction="http://tempuri.org/DeleteConcert" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetQuestRoomById">
+      <soap:operation soapAction="http://tempuri.org/GetQuestRoomById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTheQuestRooms">
+      <soap:operation soapAction="http://tempuri.org/GetTheQuestRooms" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTheQuestRoomsDTO">
+      <soap:operation soapAction="http://tempuri.org/GetTheQuestRoomsDTO" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddQuestRoom">
+      <soap:operation soapAction="http://tempuri.org/AddQuestRoom" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateQuestRoom">
+      <soap:operation soapAction="http://tempuri.org/UpdateQuestRoom" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteQuestRoom">
+      <soap:operation soapAction="http://tempuri.org/DeleteQuestRoom" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCommentById">
+      <soap:operation soapAction="http://tempuri.org/GetCommentById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTheComments">
+      <soap:operation soapAction="http://tempuri.org/GetTheComments" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddComment">
+      <soap:operation soapAction="http://tempuri.org/AddComment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateComment">
+      <soap:operation soapAction="http://tempuri.org/UpdateComment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteComment">
+      <soap:operation soapAction="http://tempuri.org/DeleteComment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="WebServiceSoap12" type="tns:WebServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetFirstUser">
+      <soap12:operation soapAction="http://tempuri.org/GetFirstUser" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserById">
+      <soap12:operation soapAction="http://tempuri.org/GetUserById" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserByEmail">
+      <soap12:operation soapAction="http://tempuri.org/GetUserByEmail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTheUsers">
+      <soap12:operation soapAction="http://tempuri.org/GetTheUsers" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddUser">
+      <soap12:operation soapAction="http://tempuri.org/AddUser" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LogIn">
+      <soap12:operation soapAction="http://tempuri.org/LogIn" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUser">
+      <soap12:operation soapAction="http://tempuri.org/UpdateUser" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteUser">
+      <soap12:operation soapAction="http://tempuri.org/DeleteUser" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAdminPermission">
+      <soap12:operation soapAction="http://tempuri.org/GetAdminPermission" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerById">
+      <soap12:operation soapAction="http://tempuri.org/GetCustomerById" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTheCustomers">
+      <soap12:operation soapAction="http://tempuri.org/GetTheCustomers" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerByUserId">
+      <soap12:operation soapAction="http://tempuri.org/GetCustomerByUserId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddCustomer">
+      <soap12:operation soapAction="http://tempuri.org/AddCustomer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCustomer">
+      <soap12:operation soapAction="http://tempuri.org/UpdateCustomer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCustomer">
+      <soap12:operation soapAction="http://tempuri.org/DeleteCustomer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlaceById">
+      <soap12:operation soapAction="http://tempuri.org/GetPlaceById" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetThePlaces">
+      <soap12:operation soapAction="http://tempuri.org/GetThePlaces" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddPlace">
+      <soap12:operation soapAction="http://tempuri.org/AddPlace" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePlace">
+      <soap12:operation soapAction="http://tempuri.org/UpdatePlace" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeletePlace">
+      <soap12:operation soapAction="http://tempuri.org/DeletePlace" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVisaById">
+      <soap12:operation soapAction="http://tempuri.org/GetVisaById" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTheVisas">
+      <soap12:operation soapAction="http://tempuri.org/GetTheVisas" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddVisa">
+      <soap12:operation soapAction="http://tempuri.org/AddVisa" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateVisa">
+      <soap12:operation soapAction="http://tempuri.org/UpdateVisa" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteVisa">
+      <soap12:operation soapAction="http://tempuri.org/DeleteVisa" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEventById">
+      <soap12:operation soapAction="http://tempuri.org/GetEventById" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTheEvents">
+      <soap12:operation soapAction="http://tempuri.org/GetTheEvents" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEventsConcertsQRs">
+      <soap12:operation soapAction="http://tempuri.org/GetEventsConcertsQRs" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddEvent">
+      <soap12:operation soapAction="http://tempuri.org/AddEvent" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateEvent">
+      <soap12:operation soapAction="http://tempuri.org/UpdateEvent" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteEvent">
+      <soap12:operation soapAction="http://tempuri.org/DeleteEvent" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetConcertById">
+      <soap12:operation soapAction="http://tempuri.org/GetConcertById" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTheConcerts">
+      <soap12:operation soapAction="http://tempuri.org/GetTheConcerts" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddConcert">
+      <soap12:operation soapAction="http://tempuri.org/AddConcert" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateConcert">
+      <soap12:operation soapAction="http://tempuri.org/UpdateConcert" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteConcert">
+      <soap12:operation soapAction="http://tempuri.org/DeleteConcert" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetQuestRoomById">
+      <soap12:operation soapAction="http://tempuri.org/GetQuestRoomById" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTheQuestRooms">
+      <soap12:operation soapAction="http://tempuri.org/GetTheQuestRooms" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTheQuestRoomsDTO">
+      <soap12:operation soapAction="http://tempuri.org/GetTheQuestRoomsDTO" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddQuestRoom">
+      <soap12:operation soapAction="http://tempuri.org/AddQuestRoom" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateQuestRoom">
+      <soap12:operation soapAction="http://tempuri.org/UpdateQuestRoom" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteQuestRoom">
+      <soap12:operation soapAction="http://tempuri.org/DeleteQuestRoom" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCommentById">
+      <soap12:operation soapAction="http://tempuri.org/GetCommentById" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTheComments">
+      <soap12:operation soapAction="http://tempuri.org/GetTheComments" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddComment">
+      <soap12:operation soapAction="http://tempuri.org/AddComment" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateComment">
+      <soap12:operation soapAction="http://tempuri.org/UpdateComment" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteComment">
+      <soap12:operation soapAction="http://tempuri.org/DeleteComment" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="WebService">
+    <wsdl:port name="WebServiceSoap" binding="tns:WebServiceSoap">
+      <soap:address location="http://localhost:44352/WebService.asmx" />
+    </wsdl:port>
+    <wsdl:port name="WebServiceSoap12" binding="tns:WebServiceSoap12">
+      <soap12:address location="http://localhost:44352/WebService.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
