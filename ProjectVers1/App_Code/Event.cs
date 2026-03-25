@@ -15,7 +15,8 @@ namespace ProjectVers1.App_Code
         public int EventId { get; set; }
         public string EventName { get; set; }
         public int EventPrice { get; set; }
-        public int PlaceId { get; set; }
+        public Place Place { get; set; }
+        //public int PlaceId { get; set; }
         public DateTime EventDate { get; set; }
         public string EventDescription { get; set; }
         public string EventImage { get; set; }
@@ -31,7 +32,8 @@ namespace ProjectVers1.App_Code
             this.EventId = EventId;
             this.EventName = EventName;
             this.EventPrice = EventPrice;
-            this.PlaceId = PlaceId;
+            this.Place = new Place(PlaceId);
+            //this.PlaceId = PlaceId;
             this.EventDate = EventDate;
             this.EventDescription = EventDescription;
             this.EventImage = EventImage;
@@ -41,7 +43,8 @@ namespace ProjectVers1.App_Code
         {
             this.EventName = EventName;
             this.EventPrice = EventPrice;
-            this.PlaceId = PlaceId;
+            this.Place = new Place(PlaceId);
+            //this.PlaceId = PlaceId;
             this.EventDate = EventDate;
             this.EventDescription = EventDescription;
             this.EventImage = EventImage;
@@ -52,7 +55,8 @@ namespace ProjectVers1.App_Code
             this.EventId = e.EventId;
             this.EventName = e.EventName;
             this.EventPrice = e.EventPrice;
-            this.PlaceId = e.PlaceId;
+            this.Place = e.Place;
+            //this.PlaceId = e.PlaceId;
             this.EventDate = e.EventDate;
             this.EventDescription = e.EventDescription;
             this.EventImage = e.EventImage;
@@ -64,7 +68,8 @@ namespace ProjectVers1.App_Code
             this.EventId = EventId;
             this.EventName = e.EventName;
             this.EventPrice = e.EventPrice;
-            this.PlaceId = e.PlaceId;
+            this.Place = e.Place;
+            //this.PlaceId = e.PlaceId;
             this.EventDate = e.EventDate;
             this.EventDescription = e.EventDescription;
             this.EventImage = e.EventImage;
@@ -84,7 +89,8 @@ namespace ProjectVers1.App_Code
                     e.EventId = int.Parse(dataSet.Tables[0].Rows[0]["EventId"].ToString());
                     e.EventName = dataSet.Tables[0].Rows[0]["EventName"].ToString();
                     e.EventPrice = int.Parse(dataSet.Tables[0].Rows[0]["EventPrice"].ToString());
-                    e.PlaceId = int.Parse(dataSet.Tables[0].Rows[0]["PlaceId"].ToString());
+                    //e.PlaceId = int.Parse(dataSet.Tables[0].Rows[0]["PlaceId"].ToString());
+                    e.Place = new Place(int.Parse(dataSet.Tables[0].Rows[0]["PlaceId"].ToString()));
                     e.EventDate = DateTime.Parse(dataSet.Tables[0].Rows[0]["EventDate"].ToString());
                     e.EventDescription = dataSet.Tables[0].Rows[0]["EventDescription"].ToString();
                     e.EventImage = dataSet.Tables[0].Rows[0]["EventImage"].ToString();
@@ -164,7 +170,7 @@ namespace ProjectVers1.App_Code
 
         public static string AddEvent(Event e)
         {
-            string sql = $"insert into tbEvent (EventName, EventPrice, PlaceId, EventDate, EventDescription, EventImage) values ('{e.EventName}', {e.EventPrice}, {e.PlaceId}, #{e.EventDate}#, '{e.EventDescription}', '{e.EventImage}');";
+            string sql = $"insert into tbEvent (EventName, EventPrice, PlaceId, EventDate, EventDescription, EventImage) values ('{e.EventName}', {e.EventPrice}, {e.Place.PlaceId}, #{e.EventDate}#, '{e.EventDescription}', '{e.EventImage}');";
             try
             {
                 if (IfExist(e)) return "Event already exists";
@@ -179,7 +185,7 @@ namespace ProjectVers1.App_Code
 
         public static string UpdateEvent(Event e)
         {
-            string sql = $"update tbEvent set EventName = '{e.EventName}', EventPrice = {e.EventPrice}, PlaceId = {e.PlaceId}, EventDate = #{e.EventDate}#, EventDescription = '{e.EventDescription}', EventImage = '{e.EventImage}' where EventId = {e.EventId}";
+            string sql = $"update tbEvent set EventName = '{e.EventName}', EventPrice = {e.EventPrice}, PlaceId = {e.Place.PlaceId}, EventDate = #{e.EventDate}#, EventDescription = '{e.EventDescription}', EventImage = '{e.EventImage}' where EventId = {e.EventId}";
             try
             {
                 DoQueries.ExecuteNonQuery(sql);

@@ -17,7 +17,8 @@ namespace ProjectVers1.App_Code
         public string CustomerFName { get; set; }
         public string CustomerLName { get; set; }
         public string CustomerAdress { get; set; }
-        public int UserId { get; set; }
+        //public int UserId { get; set; }
+        public MyUser User { get; set; }
         public string CustomerPassport { get; set; }
 
         #endregion
@@ -33,7 +34,8 @@ namespace ProjectVers1.App_Code
             this.CustomerFName = CustomerFName;
             this.CustomerLName = CustomerLName;
             this.CustomerAdress = CustomerAdress;
-            this.UserId = UserId;
+            this.User = new MyUser(UserId);
+            //this.UserId = UserId;
             this.CustomerPassport = CustomerPassport;
         }
 
@@ -43,7 +45,8 @@ namespace ProjectVers1.App_Code
             this.CustomerFName = CustomerFName;
             this.CustomerLName = CustomerLName;
             this.CustomerAdress = CustomerAdress;
-            this.UserId = UserId;
+            this.User = new MyUser(UserId);
+            //this.UserId = UserId;
             this.CustomerPassport = CustomerPassport;
         }
 
@@ -54,7 +57,8 @@ namespace ProjectVers1.App_Code
             this.CustomerFName = customer.CustomerFName;
             this.CustomerLName = customer.CustomerLName;
             this.CustomerAdress = customer.CustomerAdress;
-            this.UserId = customer.UserId;
+            this.User = customer.User;
+            //this.UserId = customer.UserId;
             this.CustomerPassport = customer.CustomerPassport;
         }
         public Customer(int CustomerId)
@@ -64,7 +68,8 @@ namespace ProjectVers1.App_Code
             this.CustomerFName = customer.CustomerFName;
             this.CustomerLName = customer.CustomerLName;
             this.CustomerAdress = customer.CustomerAdress;
-            this.UserId = customer.UserId;
+            this.User = customer.User;
+            //this.UserId = customer.UserId;
             this.CustomerPassport = customer.CustomerPassport;
 
         }
@@ -84,7 +89,8 @@ namespace ProjectVers1.App_Code
                 customer.CustomerFName = dataset.Tables[0].Rows[0]["CustomerFName"].ToString();
                 customer.CustomerLName = dataset.Tables[0].Rows[0]["CustomerLName"].ToString();
                 customer.CustomerAdress = dataset.Tables[0].Rows[0]["CustomerAdress"].ToString();
-                customer.UserId = int.Parse(dataset.Tables[0].Rows[0]["UserId"].ToString());
+                customer.User = new MyUser( int.Parse(dataset.Tables[0].Rows[0]["UserId"].ToString()));
+                //customer.UserId = int.Parse(dataset.Tables[0].Rows[0]["UserId"].ToString());
                 customer.CustomerPassport = dataset.Tables[0].Rows[0]["CustomerPassport"].ToString();
                 return customer;
             }
@@ -158,7 +164,7 @@ namespace ProjectVers1.App_Code
 
         public static string AddCustomer(Customer customer)
         {
-            string sql = $"insert into tbCustomer (CustomerFName, CustomerLName, CustomerAdress, UserId, CustomerPassport) values ('{customer.CustomerFName}', '{customer.CustomerLName}', '{customer.CustomerAdress}', {customer.UserId}, '{customer.CustomerPassport}')";
+            string sql = $"insert into tbCustomer (CustomerFName, CustomerLName, CustomerAdress, UserId, CustomerPassport) values ('{customer.CustomerFName}', '{customer.CustomerLName}', '{customer.CustomerAdress}', {customer.User.UserId}, '{customer.CustomerPassport}')";
             
             try
             {
@@ -174,7 +180,7 @@ namespace ProjectVers1.App_Code
 
         public static string UpdateCustomer(Customer customer)
         {
-            string sql = $"update tbCustomer set CustomerFName = '{customer.CustomerFName}', CustomerLName = '{customer.CustomerLName}', CustomerAdress = '{customer.CustomerAdress}', UserId = {customer.UserId}, CustomerPassport = '{customer.CustomerPassport}' where CustomerId = {customer.CustomerId}";
+            string sql = $"update tbCustomer set CustomerFName = '{customer.CustomerFName}', CustomerLName = '{customer.CustomerLName}', CustomerAdress = '{customer.CustomerAdress}', UserId = {customer.User.UserId}, CustomerPassport = '{customer.CustomerPassport}' where CustomerId = {customer.CustomerId}";
 
             try
             {

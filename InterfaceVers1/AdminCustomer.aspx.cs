@@ -25,18 +25,18 @@ namespace InterfaceVers1
 
         protected void btnAdd_Click(object sender, EventArgs e)
         {
-            string result = ws.AddCustomer(
+            string result = ws.AddCustomerWithUserEmail(
                 tbFName.Text.Trim(),
                 tbLName.Text.Trim(),
                 tbAdress.Text.Trim(),
-                int.Parse(tbUserId.Text.Trim()),
+                tbUserEmail.Text.Trim(),
                 tbPassport.Text.Trim()
             );
 
             tbFName.Text = "";
             tbLName.Text = "";
             tbAdress.Text = "";
-            tbUserId.Text = "";
+            tbUserEmail.Text = "";
             tbPassport.Text = "";
 
             LoadCustomers();
@@ -60,10 +60,10 @@ namespace InterfaceVers1
             string newFName = (string)e.NewValues["CustomerFName"];
             string newLName = (string)e.NewValues["CustomerLName"];
             string newAdress = (string)e.NewValues["CustomerAdress"];
-            int newUserId = int.Parse(e.NewValues["UserId"].ToString());
+            string newUserEmail = (string)e.NewValues["User.UserEmail"];
             string newPassport = (string)e.NewValues["CustomerPassport"];
 
-            string result = ws.UpdateCustomer(id, newFName, newLName, newAdress, newUserId, newPassport);
+            string result = ws.UpdateCustomerWithUserEmail(id, newFName, newLName, newAdress, newUserEmail, newPassport);
 
             lvCustomers.EditIndex = -1;
             LoadCustomers();
@@ -73,7 +73,7 @@ namespace InterfaceVers1
         {
             int id = (int)e.Keys["CustomerId"];
 
-            string result = ws.DeleteUser(id);
+            string result = ws.DeleteCustomer(id);
 
             LoadCustomers();
         }

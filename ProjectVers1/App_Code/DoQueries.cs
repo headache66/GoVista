@@ -10,6 +10,7 @@ using ProjectVers1.App_Code;
 
 namespace ProjectVers1.App_Code
 {
+    //
     public static class DoQueries
     {
         public static OleDbConnection cnn;

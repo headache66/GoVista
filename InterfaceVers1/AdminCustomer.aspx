@@ -20,8 +20,8 @@
                 <asp:TextBox CssClass="input" ID="tbAdress" runat="server" />
             </div>
             <div class="input-box">
-                <h5>User id: </h5>
-                <asp:TextBox CssClass="input" ID="tbUserId" runat="server" />
+                <h5>User Email: </h5>
+                <asp:TextBox CssClass="input" ID="tbUserEmail" runat="server" />
             </div>
             <div class="input-box">
                 <h5>Passport: </h5>
@@ -50,7 +50,7 @@
                         <p>First name: <%# Eval("CustomerFName") %></p>
                         <p>Last name: <%# Eval("CustomerLName") %></p>
                         <p>Adress: <%# Eval("CustomerAdress") %> </p>
-                        <p>User Id: <%# Eval("UserId") %></p>
+                        <p>User Email: <%# Eval("User.UserEmail") %></p>
                         <p>Passport: <%# Eval("CustomerPassport") %></p>
                         <div class="button-box">
                             <asp:LinkButton runat="server" CssClass="button" CommandName="Edit" Text="Edit" />
@@ -77,8 +77,8 @@
                             <asp:TextBox CssClass="input" ID="tbAdress" runat="server" Text='<%# Bind("CustomerAdress") %>' />
                         </div>
                         <div class="input-box">
-                            <h5>User id: </h5>
-                            <asp:TextBox CssClass="input" ID="tbUserId" runat="server" Text='<%# Bind("UserId") %>' />
+                            <h5>User Email: </h5>
+                            <asp:TextBox CssClass="input" ID="tbUserId" runat="server" Text='<%# Bind("User.UserEmail") %>' />
                         </div>
                         <div class="input-box">
                             <h5>Passport: </h5>

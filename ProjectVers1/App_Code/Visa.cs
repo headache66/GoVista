@@ -12,7 +12,8 @@ namespace ProjectVers1.App_Code
         public int VisaId { get; set; }
         public string VisaCardNum { get; set; }
         public DateTime VisaCardDate { get; set; }
-        public int CustomerId { get; set; }
+        //public int CustomerId { get; set; }
+        public Customer Customer { get; set; }
 
         #endregion
 
@@ -24,21 +25,25 @@ namespace ProjectVers1.App_Code
             this.VisaId = VisaId;
             this.VisaCardNum = VisaCardNum;
             this.VisaCardDate = VisaCardDate;
-            this.CustomerId = CustomerId;
+            this.Customer = new Customer(CustomerId);
+            //this.CustomerId = CustomerId;
         }
 
         public Visa(string VisaCardNum, DateTime VisaCardDate, int CustomerId)
         {
             this.VisaCardNum = VisaCardNum;
             this.VisaCardDate = VisaCardDate;
-            this.CustomerId = CustomerId;
+            this.Customer = new Customer(CustomerId);
+            //this.CustomerId = CustomerId;
+
         }
         public Visa(Visa visa)
         {
             this.VisaId = visa.VisaId;
             this.VisaCardNum = visa.VisaCardNum;
             this.VisaCardDate = visa.VisaCardDate;
-            this.CustomerId = visa.CustomerId;
+            this.Customer = visa.Customer;
+            //this.CustomerId = visa.CustomerId;
         }
 
         public Visa(int VisaId)
@@ -47,7 +52,8 @@ namespace ProjectVers1.App_Code
             this.VisaId = VisaId;
             this.VisaCardNum = visa.VisaCardNum;
             this.VisaCardDate = visa.VisaCardDate;
-            this.CustomerId = visa.CustomerId;
+            this.Customer= visa.Customer;
+            //this.CustomerId = visa.CustomerId;
         }
 
         #endregion
@@ -65,7 +71,8 @@ namespace ProjectVers1.App_Code
                     visa.VisaId = int.Parse(dataSet.Tables[0].Rows[0]["VisaId"].ToString());
                     visa.VisaCardNum = dataSet.Tables[0].Rows[0]["VisaCardNum"].ToString();
                     visa.VisaCardDate = DateTime.Parse(dataSet.Tables[0].Rows[0]["VisaCardDate"].ToString());
-                    visa.CustomerId = int.Parse(dataSet.Tables[0].Rows[0]["CustomerId"].ToString());
+                    visa.Customer = new Customer(int.Parse(dataSet.Tables[0].Rows[0]["CustomerId"].ToString()));
+                    //visa.CustomerId = int.Parse(dataSet.Tables[0].Rows[0]["CustomerId"].ToString());
                     return visa;
                 }
                 return null;
@@ -136,7 +143,7 @@ namespace ProjectVers1.App_Code
 
         public static string AddVisa(Visa visa)
         {
-            string sql = $"insert into tbVisa (VisaCardNum, VisaCardDate, CustomerId) values ('{visa.VisaCardNum}', '{visa.VisaCardDate}', {visa.CustomerId})";
+            string sql = $"insert into tbVisa (VisaCardNum, VisaCardDate, CustomerId) values ('{visa.VisaCardNum}', '{visa.VisaCardDate}', {visa.Customer.CustomerId})";
             try
             {
                 if (IfExist(visa)) return "Visa already exists";
@@ -151,7 +158,7 @@ namespace ProjectVers1.App_Code
 
         public static string UpdateVisa(Visa visa)
         {
-            string sql = $"update tbVisa set VisaCardNum = '{visa.VisaCardNum}', VisaCardDate = '{visa.VisaCardDate}', CustomerId = '{visa.CustomerId}' where VisaId = {visa.VisaId}";
+            string sql = $"update tbVisa set VisaCardNum = '{visa.VisaCardNum}', VisaCardDate = '{visa.VisaCardDate}', CustomerId = '{visa.Customer.CustomerId}' where VisaId = {visa.VisaId}";
             try
             {
                 DoQueries.ExecuteNonQuery(sql);

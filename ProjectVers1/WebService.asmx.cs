@@ -129,9 +129,26 @@ namespace ProjectVers1
         }
 
         [WebMethod]
+        public string AddCustomerWithUserEmail(string CustomerFName, string CustomerLName, string CustomerAdress, string UserEmail, string CustomerPassport)
+        {
+            MyUser user = new MyUser(UserEmail);
+            Customer customer = new Customer(CustomerFName, CustomerLName, CustomerAdress, user.UserId, CustomerPassport);
+            return Customer.AddCustomer(customer);
+
+        }
+
+        [WebMethod]
         public string UpdateCustomer(int CustomerId, string CustomerFName, string CustomerLName, string CustomerAdress, int UserId, string CustomerPassport)
         {
             Customer customer = new Customer(CustomerId, CustomerFName, CustomerLName, CustomerAdress, UserId, CustomerPassport);
+            return Customer.UpdateCustomer(customer);
+        }
+
+        [WebMethod]
+        public string UpdateCustomerWithUserEmail(int CustomerId, string CustomerFName, string CustomerLName, string CustomerAdress, string UserEmail, string CustomerPassport)
+        {
+            MyUser user = new MyUser(UserEmail);
+            Customer customer = new Customer(CustomerId, CustomerFName, CustomerLName, CustomerAdress, user.UserId, CustomerPassport);
             return Customer.UpdateCustomer(customer);
         }
 
@@ -322,7 +339,7 @@ namespace ProjectVers1
                 EventName = q.EventName,
                 EventDate = q.EventDate,
                 EventPrice = q.EventPrice,
-                PlaceId = q.PlaceId,
+                PlaceId = q.Place.PlaceId,
                 EventDescription = q.EventDescription,
                 EventImage =q.EventImage,
                 QRAgeMin = q.QRAgeMin,

@@ -89,7 +89,7 @@ namespace InterfaceVers1
                 id,
                 (string)e.NewValues["EventName"],
                 int.Parse(e.NewValues["EventPrice"].ToString()),
-                int.Parse(e.NewValues["PlaceId"].ToString()),
+                int.Parse(e.NewValues["Place.PlaceId"].ToString()),
                 newDate,
                 (string)e.NewValues["EventDescription"],
                 (string)e.NewValues["EventImage"],

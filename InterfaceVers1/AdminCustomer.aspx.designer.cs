@@ -42,13 +42,13 @@ namespace InterfaceVers1
         protected global::System.Web.UI.WebControls.TextBox tbAdress;
 
         /// <summary>
-        /// tbUserId control.
+        /// tbUserEmail control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox tbUserId;
+        protected global::System.Web.UI.WebControls.TextBox tbUserEmail;
 
         /// <summary>
         /// tbPassport control.

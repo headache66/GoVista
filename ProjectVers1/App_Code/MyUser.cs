@@ -9,6 +9,7 @@ using ProjectVers1.App_Code;
 
 namespace ProjectVers1.App_Code
 {
+    //
     public class MyUser
     {
         #region Properies

@@ -35,7 +35,7 @@ namespace ProjectVers1.App_Code
             this.EventId = e.EventId;
             this.EventName = e.EventName;
             this.EventPrice = e.EventPrice;
-            this.PlaceId = e.PlaceId;
+            this.Place = e.Place;
             this.EventDate = e.EventDate;
             this.EventDescription = e.EventDescription;
             this.EventImage = e.EventImage;
@@ -49,7 +49,7 @@ namespace ProjectVers1.App_Code
             this.EventId = e.EventId;
             this.EventName = e.EventName;
             this.EventPrice = e.EventPrice;
-            this.PlaceId = e.PlaceId;
+            this.Place = e.Place;
             this.EventDate = e.EventDate;
             this.EventDescription = e.EventDescription;
             this.EventImage = e.EventImage;
@@ -73,7 +73,7 @@ namespace ProjectVers1.App_Code
                     e.EventId = int.Parse(dataSet.Tables[0].Rows[0]["EventId"].ToString());
                     e.EventName = dataSet.Tables[0].Rows[0]["EventName"].ToString();
                     e.EventPrice = int.Parse(dataSet.Tables[0].Rows[0]["EventPrice"].ToString());
-                    e.PlaceId = int.Parse(dataSet.Tables[0].Rows[0]["PlaceId"].ToString());
+                    e.Place = new Place(int.Parse(dataSet.Tables[0].Rows[0]["PlaceId"].ToString()));
                     e.EventDate = DateTime.Parse(dataSet.Tables[0].Rows[0]["EventDate"].ToString());
                     e.EventDescription = dataSet.Tables[0].Rows[0]["EventDescription"].ToString();
                     e.EventImage = dataSet.Tables[0].Rows[0]["EventImage"].ToString();
@@ -148,7 +148,7 @@ namespace ProjectVers1.App_Code
 
         public static string AddQuestRoom(QuestRoom e)
         {
-            string sql = $"insert into tbQuestRoom (EventName, EventPrice, PlaceId, EventDate, EventDescription, EventImage, QRAgeMin, QRAgeMax, Available) values ('{e.EventName}', {e.EventPrice}, {e.PlaceId}, #{e.EventDate}#, '{e.EventDescription}', '{e.EventImage}', {e.QRAgeMin}, {e.QRAgeMax}, {e.Available});";
+            string sql = $"insert into tbQuestRoom (EventName, EventPrice, PlaceId, EventDate, EventDescription, EventImage, QRAgeMin, QRAgeMax, Available) values ('{e.EventName}', {e.EventPrice}, {e.Place.PlaceId}, #{e.EventDate}#, '{e.EventDescription}', '{e.EventImage}', {e.QRAgeMin}, {e.QRAgeMax}, {e.Available});";
             try
             {
                 if (IfExist(e)) return "Event already exists";
@@ -163,7 +163,7 @@ namespace ProjectVers1.App_Code
 
         public static string UpdateQuestRoom(QuestRoom e)
         {
-            string sql = $"update tbQuestRoom set EventName = '{e.EventName}', EventPrice = {e.EventPrice}, PlaceId = {e.PlaceId}, EventDate = #{e.EventDate}#, EventDescription = '{e.EventDescription}', EventImage = '{e.EventImage}', QRAgeMin = {e.QRAgeMin}, QRAgeMax= {e.QRAgeMax}, Available = {e.Available} where EventId = {e.EventId}";
+            string sql = $"update tbQuestRoom set EventName = '{e.EventName}', EventPrice = {e.EventPrice}, PlaceId = {e.Place.PlaceId}, EventDate = #{e.EventDate}#, EventDescription = '{e.EventDescription}', EventImage = '{e.EventImage}', QRAgeMin = {e.QRAgeMin}, QRAgeMax= {e.QRAgeMax}, Available = {e.Available} where EventId = {e.EventId}";
             try
             {
                 DoQueries.ExecuteNonQuery(sql);

@@ -48,7 +48,7 @@ namespace ProjectVers1.App_Code
             this.EventId = concert.EventId;
             this.EventName = concert.EventName;
             this.EventPrice = concert.EventPrice;
-            this.PlaceId = concert.PlaceId;
+            this.Place = concert.Place;
             this.EventDate = concert.EventDate;
             this.EventDescription = concert.EventDescription;
             this.EventImage = concert.EventImage;
@@ -62,7 +62,7 @@ namespace ProjectVers1.App_Code
             this.EventId = concert.EventId;
             this.EventName = concert.EventName;
             this.EventPrice = concert.EventPrice;
-            this.PlaceId = concert.PlaceId;
+            this.Place = concert.Place;
             this.EventDate = concert.EventDate;
             this.EventDescription = concert.EventDescription;
             this.EventImage = concert.EventImage;
@@ -84,7 +84,7 @@ namespace ProjectVers1.App_Code
                     concert.EventId = int.Parse(dataSet.Tables[0].Rows[0]["EventId"].ToString());
                     concert.EventName = dataSet.Tables[0].Rows[0]["EventName"].ToString();
                     concert.EventPrice = int.Parse(dataSet.Tables[0].Rows[0]["EventPrice"].ToString());
-                    concert.PlaceId = int.Parse(dataSet.Tables[0].Rows[0]["PlaceId"].ToString());
+                    concert.Place = new Place(int.Parse(dataSet.Tables[0].Rows[0]["PlaceId"].ToString()));
                     concert.EventDate = DateTime.Parse(dataSet.Tables[0].Rows[0]["EventDate"].ToString());
                     concert.EventDescription = dataSet.Tables[0].Rows[0]["EventDescription"].ToString();
                     concert.EventImage = dataSet.Tables[0].Rows[0]["EventImage"].ToString();
@@ -156,7 +156,7 @@ namespace ProjectVers1.App_Code
         }
         public static string AddConcert(Concert e)
         {
-            string sql = $"insert into tbConcert (EventName, EventPrice, PlaceId, EventDate, EventDescription, EventImage, ConcertPerformer, ConcertAmountOfTickets) values ('{e.EventName}', {e.EventPrice}, {e.PlaceId}, #{e.EventDate}#, '{e.EventDescription}', '{e.EventImage}', '{e.ConcertPerformer}', {e.ConcertAmountOfTickets});";
+            string sql = $"insert into tbConcert (EventName, EventPrice, PlaceId, EventDate, EventDescription, EventImage, ConcertPerformer, ConcertAmountOfTickets) values ('{e.EventName}', {e.EventPrice}, {e.Place.PlaceId}, #{e.EventDate}#, '{e.EventDescription}', '{e.EventImage}', '{e.ConcertPerformer}', {e.ConcertAmountOfTickets});";
             try
             {
                 if (IfExist(e)) return "Event already exists";
@@ -171,7 +171,7 @@ namespace ProjectVers1.App_Code
 
         public static string UpdateConcert(Concert e)
         {
-            string sql = $"update tbConcert set EventName = '{e.EventName}', EventPrice = {e.EventPrice}, PlaceId = {e.PlaceId}, EventDate = #{e.EventDate}#, EventDescription = '{e.EventDescription}', EventImage = '{e.EventImage}', ConcertPerformer = '{e.ConcertPerformer}', ConcertAmountOfTickets = {e.ConcertAmountOfTickets} where EventId = {e.EventId}";
+            string sql = $"update tbConcert set EventName = '{e.EventName}', EventPrice = {e.EventPrice}, PlaceId = {e.Place.PlaceId}, EventDate = #{e.EventDate}#, EventDescription = '{e.EventDescription}', EventImage = '{e.EventImage}', ConcertPerformer = '{e.ConcertPerformer}', ConcertAmountOfTickets = {e.ConcertAmountOfTickets} where EventId = {e.EventId}";
             try
             {
                 DoQueries.ExecuteNonQuery(sql);

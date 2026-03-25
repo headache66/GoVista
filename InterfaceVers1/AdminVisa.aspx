@@ -40,7 +40,7 @@
                         <p>ID: <%# Eval("VisaId") %></p>
                         <p>Card number: <%# Eval("VisaCardNum") %></p>
                         <p>Card date: <%# Eval("VisaCardDate", "{0:dd.MM.yyyy}") %></p>
-                        <p>Customer ID: <%# Eval("CustomerId") %></p>
+                        <p>Customer ID: <%# Eval("Customer.CustomerId") %></p>
                         <div class="button-box">
                             <asp:LinkButton runat="server" CssClass="button" CommandName="Edit" Text="Edit" />
                             <asp:LinkButton runat="server" CssClass="button" CommandName="Delete" Text="Delete" />
@@ -68,7 +68,7 @@
                         </div>
                         <div class="input-box">
                             <h5>CustomerId: </h5>
-                            <asp:TextBox CssClass="input" ID="tbEditCustomerId" runat="server" Text='<%# Bind("CustomerId") %>' />
+                            <asp:TextBox CssClass="input" ID="tbEditCustomerId" runat="server" Text='<%# Bind("Customer.CustomerId") %>' />
                         </div>
                        
                         <div class="but-box">

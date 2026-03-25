@@ -7,6 +7,7 @@ using System.Web.UI.WebControls;
 
 namespace ProjectVers1.App_Code
 {
+    //
     public class Place
     {
         #region Properies

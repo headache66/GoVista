@@ -3,6 +3,7 @@
     <link rel="stylesheet" href="./css/AdminUsersStyle.css">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainPlaceHolder" runat="server">
+    <%--  --%>
     <div class="container">
     <div class="add-block">
         <h3>Add new user</h3>
@@ -41,7 +42,7 @@
             
             <ItemTemplate>
                 <div class="content-card">
-                    <p>ID: <%# Eval("UserId") %></p>
+                    <%--<p>ID: <%# Eval("UserId") %></p>--%>
                     <p>Nick: <%# Eval("UserNick") %></p>
                     <p>Password: <%# Eval("UserPassword") %></p>
                     <p>Email: <%# Eval("UserEmail") %></p>

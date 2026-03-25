@@ -52,7 +52,7 @@
                     <p>ID: <%# Eval("EventId") %></p>
                     <p>Name: <%# Eval("EventName") %></p>
                     <p>Price: <%# Eval("EventPrice") %> ₪</p>
-                    <p>PlaceId: <%# Eval("PlaceId") %> </p> 
+                    <p>PlaceId: <%# Eval("Place.PlaceId") %> </p> 
                     <p>Date: <%# Eval("EventDate", "{0:dd.MM.yyyy}") %></p>
                     <p>Description: <%#Eval("EventDescription") %></p>
                     <p>Image: </p>
@@ -86,7 +86,7 @@
                     </div>
                     <div class="input-box">
                         <h5>Place ID: </h5>
-                        <asp:TextBox CssClass="input" ID="tbEditPlaceId" runat="server" Text='<%# Bind("PlaceId") %>' />
+                        <asp:TextBox CssClass="input" ID="tbEditPlaceId" runat="server" Text='<%# Bind("Place.PlaceId") %>' />
                     </div>
 
                     <div class="input-box">

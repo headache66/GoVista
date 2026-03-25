@@ -3,6 +3,7 @@
             <link rel="stylesheet" href="./css/AdminUsersStyle.css">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainPlaceHolder" runat="server">
+    <%--  --%>
     <div class="container"> 
         <div class="add-block">
             <h3>Add new Place</h3>
