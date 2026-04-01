@@ -143,12 +143,34 @@ form .container {
     flex-direction: column;
 }
 
+.input-box-2-in-line .one-in-two {
+    width: 90px !important;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-box-2-in-line .two-in-two {
+    width: 176px !important;
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+.input-box-2-in-line .one-in-two .input {
+    width: 90px !important;
+}
+
+.input-box-2-in-line .two-in-two .input {
+    width: 176px !important;
+}
+
 .input-box-2-in-line .input-box .input {
     width: 133px;
 }
 
 .input-box-2-in-line .input-box h5 {
-    width: 140px;
+    width: 100px;
 }
 
 .input-comment {
@@ -169,12 +191,16 @@ form .container {
     border: 1px solid #fff;
     color: #4c3341;
     border-radius: 3px;
-    font-size: 16px;
 }
 
 
 .add-block .input:focus {
     outline: none;
+}
+
+.add-block .input-eventtype {
+    width: 105px !important;
+    font-size: 14px;
 }
 
 .add-block .button {
@@ -257,6 +283,15 @@ form .container {
     width: min-content;
 }
 
+.show-block .single-button-box {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: auto;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
 .edit-block {
     border: 1px solid #55454e;
     position: fixed;
@@ -306,7 +341,7 @@ form .container {
     border: 1px solid #55454e;
     color: #4c3341;
     border-radius: 3px;
-    font-size: 16px;
+    font-weight: 500;
 }
 
 .edit-block .image {

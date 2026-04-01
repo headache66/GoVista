@@ -24,22 +24,13 @@ namespace InterfaceVers1
         protected global::System.Web.UI.WebControls.TextBox tbNewName;
 
         /// <summary>
-        /// tbNewPrice control.
+        /// tbNewPerformer control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox tbNewPrice;
-
-        /// <summary>
-        /// tbNewPlaceId control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox tbNewPlaceId;
+        protected global::System.Web.UI.WebControls.TextBox tbNewPerformer;
 
         /// <summary>
         /// tbNewDate control.
@@ -60,13 +51,22 @@ namespace InterfaceVers1
         protected global::System.Web.UI.WebControls.TextBox tbNewDescription;
 
         /// <summary>
-        /// tbNewPerformer control.
+        /// tbNewPrice control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox tbNewPerformer;
+        protected global::System.Web.UI.WebControls.TextBox tbNewPrice;
+
+        /// <summary>
+        /// tbNewPlaceId control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox tbNewPlaceId;
 
         /// <summary>
         /// tbNewAOT control.

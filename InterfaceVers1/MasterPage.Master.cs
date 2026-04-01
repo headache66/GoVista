@@ -41,7 +41,6 @@ namespace InterfaceVers1
                 if (currentUser.UserPermission == 1)
                 {
                     lnkAdmin.Visible = true;
-                    
                 }
             }
         }

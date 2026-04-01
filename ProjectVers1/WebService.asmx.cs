@@ -423,17 +423,17 @@ namespace ProjectVers1
         }
 
         [WebMethod]
-        public string AddComment(DateTime CommentDate, int UserId, string CommentContent, int CommentStars, int EventId, int ConcertId, int QRId)
+        public string AddComment(DateTime CommentDate, int UserId, string CommentContent, int CommentStars, string EventType, int EventId)
         {
             
-            return Comment.AddComment(new Comment(CommentDate, UserId, CommentContent, CommentStars, EventId, ConcertId, QRId));
+            return Comment.AddComment(new Comment(CommentDate, UserId, CommentContent, CommentStars, EventType, EventId));
         }
 
         [WebMethod]
-        public string UpdateComment(int CommentId, DateTime CommentDate, int UserId, string CommentContent, int CommentStars, int EventId, int ConcertId, int QRId)
+        public string UpdateComment(int CommentId, DateTime CommentDate, int UserId, string CommentContent, int CommentStars, string EventType, int EventId)
         {
             
-            return Comment.UpdateComment(new Comment(CommentId, CommentDate, UserId, CommentContent, CommentStars, EventId, ConcertId, QRId));
+            return Comment.UpdateComment(new Comment(CommentId, CommentDate, UserId, CommentContent, CommentStars, EventType, EventId));
         }
 
         [WebMethod]

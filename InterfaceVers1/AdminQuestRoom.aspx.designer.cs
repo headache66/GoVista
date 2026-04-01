@@ -24,13 +24,13 @@ namespace InterfaceVers1
         protected global::System.Web.UI.WebControls.TextBox tbNewName;
 
         /// <summary>
-        /// tbNewPrice control.
+        /// tbNewAvailable control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox tbNewPrice;
+        protected global::System.Web.UI.WebControls.TextBox tbNewAvailable;
 
         /// <summary>
         /// tbNewPlaceId control.
@@ -60,6 +60,15 @@ namespace InterfaceVers1
         protected global::System.Web.UI.WebControls.TextBox tbNewDescription;
 
         /// <summary>
+        /// tbNewPrice control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox tbNewPrice;
+
+        /// <summary>
         /// tbNewMinAge control.
         /// </summary>
         /// <remarks>
@@ -76,15 +85,6 @@ namespace InterfaceVers1
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox tbNewMaxAge;
-
-        /// <summary>
-        /// tbNewAvailable control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox tbNewAvailable;
 
         /// <summary>
         /// tbNewImage control.

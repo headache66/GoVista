@@ -27,20 +27,12 @@ namespace InterfaceVers1
 
         protected void btnAdd_Click(object sender, EventArgs e)
         {
-            
-
-
-            DateTime newDate = DateTime.ParseExact(
-                tbNewDate.Text.Trim(),
-                "yyyy-MM-dd",
-                System.Globalization.CultureInfo.InvariantCulture
-            );
 
             string result = ws.AddEvent(
             tbNewName.Text.Trim(),
             int.Parse(tbNewPrice.Text.Trim()),
             int.Parse(tbNewPlaceId.Text.Trim()),
-            newDate,
+            DateTime.Parse(tbNewDate.Text.Trim()),
             tbNewDescription.Text.Trim(),
             tbNewImage.Text.Trim()
             );
@@ -73,18 +65,12 @@ namespace InterfaceVers1
 
             string dateStr = e.NewValues["EventDate"].ToString();
 
-            DateTime newDate = DateTime.ParseExact(
-                dateStr,
-                "yyyy-MM-dd",
-                System.Globalization.CultureInfo.InvariantCulture
-            );
-
             string result = ws.UpdateEvent(
                 id,
                 (string)e.NewValues["EventName"],
                 int.Parse(e.NewValues["EventPrice"].ToString()),
                 int.Parse(e.NewValues["Place.PlaceId"].ToString()),
-                newDate,
+                DateTime.Parse(e.NewValues["EventDate"].ToString()),
                 (string)e.NewValues["EventDescription"],
                 (string)e.NewValues["EventImage"]
              );

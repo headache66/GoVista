@@ -33,21 +33,19 @@ namespace InterfaceVers1
 
             string result = ws.AddComment(
                 newDate,
-                int.Parse(tbNewUserId.Text.Trim()),
+                ws.GetUserByEmail(tbNewUserEmail.Text.Trim()).UserId,
                 tbNewComment.Text.Trim(),
                 int.Parse(tbNewStars.Text.Trim()),
-                int.Parse(tbNewEventId.Text.Trim()),
-                int.Parse(tbNewConcertId.Text.Trim()),
-                int.Parse(tbNewQRId.Text.Trim())
+                tbNewTypeOfEvent.SelectedValue,
+                int.Parse(tbNewEventId.Text.Trim())
             );
 
             tbNewDate.Text = "";
-            tbNewUserId.Text = "";
+            tbNewUserEmail.Text = "";
             tbNewComment.Text = "";
             tbNewStars.Text = "";
             tbNewEventId.Text = "";
-            tbNewConcertId.Text = "";
-            tbNewQRId.Text = "";
+            tbNewTypeOfEvent.ClearSelection();
 
             LoadComments();
         }
@@ -64,32 +62,6 @@ namespace InterfaceVers1
             LoadComments();
         }
 
-        protected void lvComments_ItemUpdating(object sender, System.Web.UI.WebControls.ListViewUpdateEventArgs e)
-        {
-            int id = (int)e.Keys["CommentId"];
-
-            string dateStr = e.NewValues["CommentDate"].ToString();
-
-            DateTime newDate = DateTime.ParseExact(
-                dateStr,
-                "yyyy-MM-dd",
-                System.Globalization.CultureInfo.InvariantCulture
-            );
-
-            string result = ws.UpdateComment(
-                id,
-                newDate,
-                int.Parse(e.NewValues["UserId"].ToString()),
-                (string)e.NewValues["CommentContent"] ,
-                int.Parse(e.NewValues["CommentStars"].ToString()),
-                int.Parse(e.NewValues["EventId"].ToString()),
-                int.Parse(e.NewValues["ConcertId"].ToString()),
-                int.Parse(e.NewValues["QRId"].ToString())
-             );
-
-            lvComments.EditIndex = -1;
-            LoadComments();
-        }
 
         // Delete user
         protected void lvComments_ItemDeleting(object sender, System.Web.UI.WebControls.ListViewDeleteEventArgs e)

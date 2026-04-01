@@ -823,11 +823,10 @@
           <s:element minOccurs="1" maxOccurs="1" name="CommentId" type="s:int" />
           <s:element minOccurs="1" maxOccurs="1" name="CommentDate" type="s:dateTime" />
           <s:element minOccurs="1" maxOccurs="1" name="UserId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="User" type="tns:MyUser" />
           <s:element minOccurs="0" maxOccurs="1" name="CommentContent" type="s:string" />
           <s:element minOccurs="1" maxOccurs="1" name="CommentStars" type="s:int" />
-          <s:element minOccurs="1" maxOccurs="1" name="EventId" type="s:int" />
-          <s:element minOccurs="1" maxOccurs="1" name="ConcertId" type="s:int" />
-          <s:element minOccurs="1" maxOccurs="1" name="QRId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Event" type="tns:Event" />
         </s:sequence>
       </s:complexType>
       <s:element name="GetTheComments">
@@ -852,9 +851,8 @@
             <s:element minOccurs="1" maxOccurs="1" name="UserId" type="s:int" />
             <s:element minOccurs="0" maxOccurs="1" name="CommentContent" type="s:string" />
             <s:element minOccurs="1" maxOccurs="1" name="CommentStars" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="EventType" type="s:string" />
             <s:element minOccurs="1" maxOccurs="1" name="EventId" type="s:int" />
-            <s:element minOccurs="1" maxOccurs="1" name="ConcertId" type="s:int" />
-            <s:element minOccurs="1" maxOccurs="1" name="QRId" type="s:int" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -873,9 +871,8 @@
             <s:element minOccurs="1" maxOccurs="1" name="UserId" type="s:int" />
             <s:element minOccurs="0" maxOccurs="1" name="CommentContent" type="s:string" />
             <s:element minOccurs="1" maxOccurs="1" name="CommentStars" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="EventType" type="s:string" />
             <s:element minOccurs="1" maxOccurs="1" name="EventId" type="s:int" />
-            <s:element minOccurs="1" maxOccurs="1" name="ConcertId" type="s:int" />
-            <s:element minOccurs="1" maxOccurs="1" name="QRId" type="s:int" />
           </s:sequence>
         </s:complexType>
       </s:element>

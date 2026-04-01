@@ -24,6 +24,15 @@ namespace InterfaceVers1
         protected global::System.Web.UI.WebControls.TextBox tbNewName;
 
         /// <summary>
+        /// tbNewDate control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox tbNewDate;
+
+        /// <summary>
         /// tbNewPrice control.
         /// </summary>
         /// <remarks>
@@ -40,15 +49,6 @@ namespace InterfaceVers1
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox tbNewPlaceId;
-
-        /// <summary>
-        /// tbNewDate control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox tbNewDate;
 
         /// <summary>
         /// tbNewDescription control.

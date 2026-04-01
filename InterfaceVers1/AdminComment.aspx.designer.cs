@@ -24,13 +24,13 @@ namespace InterfaceVers1
         protected global::System.Web.UI.WebControls.TextBox tbNewDate;
 
         /// <summary>
-        /// tbNewUserId control.
+        /// tbNewUserEmail control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox tbNewUserId;
+        protected global::System.Web.UI.WebControls.TextBox tbNewUserEmail;
 
         /// <summary>
         /// tbNewComment control.
@@ -51,6 +51,15 @@ namespace InterfaceVers1
         protected global::System.Web.UI.WebControls.TextBox tbNewStars;
 
         /// <summary>
+        /// tbNewTypeOfEvent control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList tbNewTypeOfEvent;
+
+        /// <summary>
         /// tbNewEventId control.
         /// </summary>
         /// <remarks>
@@ -58,24 +67,6 @@ namespace InterfaceVers1
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox tbNewEventId;
-
-        /// <summary>
-        /// tbNewConcertId control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox tbNewConcertId;
-
-        /// <summary>
-        /// tbNewQRId control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox tbNewQRId;
 
         /// <summary>
         /// btnAdd control.

@@ -14,82 +14,70 @@ namespace ProjectVers1.App_Code
         public int CommentId { get; set; }
         public DateTime CommentDate { get; set; }
         public int UserId { get; set; }
+        public MyUser User { get; set; }
         public string CommentContent { get; set; }
         public int CommentStars { get; set; }
-        public int EventId { get; set; }
-        public int ConcertId { get; set; }
-        public int QRId { get; set; }
+        public Event Event { get; set; }
+
+
 
         #endregion
         #region Constructors
 
         public Comment() { }
 
-        public Comment(int CommentId, DateTime CommentDate, int UserId, string CommentContent, int CommentStars, int EventId, int ConcertId, int QRId)
+        public Comment(int CommentId, DateTime CommentDate, int UserId, string CommentContent, int CommentStars, string EventType, int EventId)
         {
             this.CommentId = CommentId;
             this.CommentDate = CommentDate;
-            this.UserId = UserId;
+            this.User = new MyUser(UserId);
             this.CommentContent = CommentContent;
             this.CommentStars = CommentStars;
-            this.EventId = EventId;
-            this.ConcertId = ConcertId;
-            this.QRId = QRId;
+
+            if (EventType == "C") this.Event = new Concert(EventId);
+            if (EventType == "Q") this.Event = new QuestRoom(EventId);
+            if (EventType == "E") this.Event = new Event(EventId);
          }
 
         public Comment(int CommentId, DateTime CommentDate, int UserId, string CommentContent, int CommentStars)
         {
             this.CommentId = CommentId;
             this.CommentDate = CommentDate;
-            this.UserId = UserId;
+            this.User = new MyUser(UserId);
             this.CommentContent = CommentContent;
             this.CommentStars = CommentStars;
          }
 
-        public Comment(DateTime CommentDate, int UserId, string CommentContent, int CommentStars, int EventId, int ConcertId, int QRId)
+        public Comment(DateTime CommentDate, int UserId, string CommentContent, int CommentStars, string EventType, int EventId)
         {
             this.CommentDate = CommentDate;
-            this.UserId = UserId;
+            this.User = new MyUser(UserId);
             this.CommentContent = CommentContent;
             this.CommentStars = CommentStars;
-            this.EventId = EventId;
-            this.ConcertId = ConcertId;
-            this.QRId = QRId;
+
+            if (EventType == "C") this.Event = new Concert(EventId);
+            if (EventType == "Q") this.Event = new QuestRoom(EventId);
+            if (EventType == "E") this.Event = new Event(EventId);
         }
         public Comment(Comment comment)
         {
             this.CommentId = comment.CommentId;
             this.CommentDate = comment.CommentDate;
-            this.UserId = comment.UserId;
+            this.User = comment.User;
             this.CommentContent = comment.CommentContent;
             this.CommentStars = comment.CommentStars;
-            this.EventId = comment.EventId;
-            this.ConcertId = comment.ConcertId;
-            this.QRId = comment.QRId;
+            this.Event = comment.Event;
         }
         public Comment(int CommentId)
         {
             Comment comment = GetCommentById(CommentId);
             this.CommentId = comment.CommentId;
             this.CommentDate = comment.CommentDate;
-            this.UserId = comment.UserId;
+            this.User = comment.User;
             this.CommentContent = comment.CommentContent;
             this.CommentStars = comment.CommentStars;
-            this.EventId = comment.EventId;
-            this.ConcertId = comment.ConcertId;
-            this.QRId = comment.QRId;
+            this.Event = comment.Event;
         }
-        //public Comment(int CommentId)
-        //{
-        //    Comment comment = GetCommentById(CommentId);
-        //    this.CommentId = comment.CommentId;
-        //    this.CommentDate = comment.CommentDate;
-        //    this.UserId = comment.UserId;
-        //    this.CommentContent = comment.CommentContent;
-        //    this.CommentStars = comment.CommentStars;
-        //    this.CommentEvent = comment.CommentEvent;
-        //    this.EventType = comment.EventType;
-        //}
 
         #endregion
         #region GetComment
@@ -106,15 +94,12 @@ namespace ProjectVers1.App_Code
                 }
                 comment.CommentId = int.Parse(dataSet.Tables[0].Rows[0]["CommentId"].ToString());
                 comment.CommentDate = DateTime.Parse(dataSet.Tables[0].Rows[0]["CommentDate"].ToString());
-                comment.UserId = int.Parse(dataSet.Tables[0].Rows[0]["UserId"].ToString());
+                comment.User = new MyUser(int.Parse(dataSet.Tables[0].Rows[0]["UserId"].ToString()));
                 comment.CommentContent = dataSet.Tables[0].Rows[0]["Comment"].ToString();
                 comment.CommentStars = int.Parse(dataSet.Tables[0].Rows[0]["CommentStars"].ToString());
-                //if (int.Parse(dataSet.Tables[0].Rows[0]["EventId"].ToString()) != -1) comment.CommentEvent = new Event(int.Parse((dataSet.Tables[0].Rows[0]["EventId"].ToString())));
-                //if (int.Parse(dataSet.Tables[0].Rows[0]["ConcertId"].ToString()) != -1) comment.CommentEvent = new Concert(int.Parse((dataSet.Tables[0].Rows[0]["EventId"].ToString())));
-                //if (int.Parse(dataSet.Tables[0].Rows[0]["QRId"].ToString()) != -1) comment.CommentEvent = new QuestRoom(int.Parse((dataSet.Tables[0].Rows[0]["EventId"].ToString())));
-                comment.EventId = int.Parse((dataSet.Tables[0].Rows[0]["EventId"].ToString()));
-                comment.ConcertId = int.Parse((dataSet.Tables[0].Rows[0]["ConcertId"].ToString()));
-                comment.QRId = int.Parse((dataSet.Tables[0].Rows[0]["QRId"].ToString()));
+                if (int.Parse(dataSet.Tables[0].Rows[0]["EventId"].ToString()) != -1) comment.Event = new Event(int.Parse((dataSet.Tables[0].Rows[0]["EventId"].ToString())));
+                if (int.Parse(dataSet.Tables[0].Rows[0]["ConcertId"].ToString()) != -1) comment.Event = new Concert(int.Parse((dataSet.Tables[0].Rows[0]["ConcertId"].ToString())));
+                if (int.Parse(dataSet.Tables[0].Rows[0]["QRId"].ToString()) != -1) comment.Event = new QuestRoom(int.Parse((dataSet.Tables[0].Rows[0]["QRId"].ToString())));
 
                 return comment;
             }
@@ -124,34 +109,7 @@ namespace ProjectVers1.App_Code
             }
         }
 
-        //public Comment GetCommentBySql(string sql)
-        //{
-        //    DataSet dataSet = DoQueries.ExecuteDataSet(sql);
-        //    try
-        //    {
-        //        Comment comment = new Comment();
-        //        if (dataSet == null || dataSet.Tables[0].Rows.Count == 0)
-        //        {
-        //            return null;
-        //        }
-        //        comment.CommentId = int.Parse(dataSet.Tables[0].Rows[0]["CommentId"].ToString());
-        //        comment.CommentDate = DateTime.Parse(dataSet.Tables[0].Rows[0]["CommentDate"].ToString());
-        //        comment.UserId = int.Parse(dataSet.Tables[0].Rows[0]["UserId"].ToString());
-        //        comment.CommentContent = dataSet.Tables[0].Rows[0]["CommentContent"].ToString();
-        //        comment.CommentStars = int.Parse(dataSet.Tables[0].Rows[0]["CommentStars"].ToString());
-        //        return comment;
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        return null;
-        //    }
-        //}
-
-        //public Comment GetCommentById(int CommentId, int EventType)
-        //{
-        //    string sql = $"select * from tbComment where CommentId = {CommentId}";
-        //    return GetCommentBySql(sql, EventType);
-        //}
+        
         public Comment GetCommentById(int CommentId)
         {
             string sql = $"select * from tbComment where CommentId = {CommentId}";
@@ -191,26 +149,26 @@ namespace ProjectVers1.App_Code
 
         public static bool IfExist(Comment comment)
         {
-            DataSet dataSet;
+            DataSet dataSet = null;
             //if (comment.CommentEvent is Concert) {
-            if (comment.ConcertId != -1) {
+            if (comment.Event is Concert) {
                 string sql = $"select * from tbComment " +
                 $"inner join tbConcert ON tbComment.ConcertId = tbConcert.EventId" +
-                $" where UserId = {comment.UserId} and tbComment.ConcertId = {comment.ConcertId} and EventName = '{new Concert(comment.ConcertId).EventName}'";
+                $" where UserId = {comment.User.UserId} and tbComment.ConcertId = {comment.Event.EventId} and EventName = '{comment.Event.EventName}'";
                 dataSet = DoQueries.ExecuteDataSet(sql);
             }
-            if (comment.QRId != -1)
+            if (comment.Event is QuestRoom)
             {
                 string sql = $"select * from tbComment " +
                     $"inner join tbQuestRoom ON tbComment.QRId = tbQuestRoom.EventId" +
-                    $" where UserId = {comment.UserId} and tbComment.QRId = {comment.QRId} and EventName = '{new QuestRoom(comment.QRId).EventName}'";
+                    $" where UserId = {comment.User.UserId} and tbComment.QRId = {comment.Event.EventId} and EventName = '{comment.Event.EventName}'";
                 dataSet = DoQueries.ExecuteDataSet(sql);
             }
-            else 
+            else if (!(comment.Event is Concert || comment.Event is QuestRoom))
             { 
                 string sql = $"select * from tbComment " +
                     $"inner join tbEvent ON tbComment.EventId = tbEvent.EventId" +
-                    $" where UserId = {comment.UserId} and tbComment.EventId = {comment.EventId} and EventName = '{new Event(comment.EventId).EventName}'";
+                    $" where UserId = {comment.User.UserId} and tbComment.EventId = {comment.Event.EventId} and EventName = '{comment.Event.EventName}'";
                 dataSet = DoQueries.ExecuteDataSet(sql);
             }
 
@@ -225,29 +183,15 @@ namespace ProjectVers1.App_Code
             }
         }
 
-        //public static string AddComment(Comment comment)
-        //{
-        //    int EventId = -1;
-        //    int ConcertId = -1;
-        //    int QRId = -1;
-        //    if (comment.CommentEvent is Concert) ConcertId = comment.CommentEvent.EventId;
-        //    else if (comment.CommentEvent is QuestRoom) QRId = comment.CommentEvent.EventId;
-        //    else EventId = comment.CommentEvent.EventId;
-        //    string sql = $"insert into tbComment (CommentDate, UserId, Comment, CommentStars, EventId, ConcertId, QRId) values (#{comment.CommentDate}#, {comment.UserId}, '{comment.CommentContent}', {comment.CommentStars}, {EventId}, {ConcertId}, {QRId});";
-        //    try
-        //    {
-        //        if (IfExist(comment)) return "Comment alredy exists";
-        //        DoQueries.ExecuteNonQuery(sql);
-        //        return "Added successfully";
-        //    }
-        //    catch (Exception ex) {
-        //        return "Errordb";
-        //    }
-        //}
+
 
         public static string AddComment(Comment comment)
         {
-            string sql = $"insert into tbComment (CommentDate, UserId, Comment, CommentStars, EventId, ConcertId, QRId) values (#{comment.CommentDate}#, {comment.UserId}, '{comment.CommentContent}', {comment.CommentStars}, {comment.EventId}, {comment.ConcertId}, {comment.QRId});";
+            int eventId = -1; int concertId = -1; int qrId = -1;
+            if (comment.Event is Concert) { concertId = comment.Event.EventId;  }
+            if (comment.Event is QuestRoom) { qrId = comment.Event.EventId;  }
+            else if (!(comment.Event is QuestRoom || comment.Event is Concert)) { eventId = comment.Event.EventId; }
+            string sql = $"insert into tbComment (CommentDate, UserId, Comment, CommentStars, EventId, ConcertId, QRId) values (#{comment.CommentDate}#, {comment.User.UserId}, '{comment.CommentContent}', {comment.CommentStars}, {eventId}, {concertId}, {qrId});";
             try
             {
                 if (IfExist(comment)) return "Comment alredy exists";
@@ -262,7 +206,12 @@ namespace ProjectVers1.App_Code
 
         public static string UpdateComment(Comment comment)
         {
-            string sql = $"update tbComment set CommentDate = #{comment.CommentDate}#, UserId = {comment.UserId}, Comment = '{comment.CommentContent}', CommentStars = {comment.CommentStars}, EventId = {comment.EventId}, ConcertId = {comment.ConcertId}, QRId = {comment.QRId} where CommentId= {comment.CommentId}";
+            int eventId = -1; int concertId = -1; int qrId = -1;
+            if (comment.Event is Concert) { concertId = comment.Event.EventId; }
+            if (comment.Event is QuestRoom) { qrId = comment.Event.EventId; }
+            else if (!(comment.Event is QuestRoom || comment.Event is Concert)) { eventId = comment.Event.EventId; }
+
+            string sql = $"update tbComment set CommentDate = #{comment.CommentDate}#, UserId = {comment.User.UserId}, Comment = '{comment.CommentContent}', CommentStars = {comment.CommentStars}, EventId = {eventId}, ConcertId = {concertId}, QRId = {qrId} where CommentId= {comment.CommentId}";
             try
             {
                 DoQueries.ExecuteNonQuery(sql);

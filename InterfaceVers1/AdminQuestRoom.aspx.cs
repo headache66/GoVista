@@ -29,18 +29,11 @@ namespace InterfaceVers1
         {
 
 
-
-            DateTime newDate = DateTime.ParseExact(
-                tbNewDate.Text.Trim(),
-                "yyyy-MM-dd",
-                System.Globalization.CultureInfo.InvariantCulture
-            );
-
             string result = ws.AddQuestRoom(
             tbNewName.Text.Trim(),
             int.Parse(tbNewPrice.Text.Trim()),
             int.Parse(tbNewPlaceId.Text.Trim()),
-            newDate,
+            DateTime.Parse(tbNewDate.Text.Trim()),
             tbNewDescription.Text.Trim(),
             tbNewImage.Text.Trim(),
             int.Parse(tbNewMinAge.Text.Trim()),
@@ -79,18 +72,12 @@ namespace InterfaceVers1
 
             string dateStr = e.NewValues["EventDate"].ToString();
 
-            DateTime newDate = DateTime.ParseExact(
-                dateStr,
-                "yyyy-MM-dd",
-                System.Globalization.CultureInfo.InvariantCulture
-            );
-
             string result = ws.UpdateQuestRoom(
                 id,
                 (string)e.NewValues["EventName"],
                 int.Parse(e.NewValues["EventPrice"].ToString()),
                 int.Parse(e.NewValues["Place.PlaceId"].ToString()),
-                newDate,
+                DateTime.Parse(e.NewValues["EventDate"].ToString()),
                 (string)e.NewValues["EventDescription"],
                 (string)e.NewValues["EventImage"],
                 int.Parse(e.NewValues["QRAgeMin"].ToString()),

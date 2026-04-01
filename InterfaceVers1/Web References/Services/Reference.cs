@@ -1856,25 +1856,24 @@ namespace InterfaceVers1.Services {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/AddComment", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public string AddComment(System.DateTime CommentDate, int UserId, string CommentContent, int CommentStars, int EventId, int ConcertId, int QRId) {
+        public string AddComment(System.DateTime CommentDate, int UserId, string CommentContent, int CommentStars, string EventType, int EventId) {
             object[] results = this.Invoke("AddComment", new object[] {
                         CommentDate,
                         UserId,
                         CommentContent,
                         CommentStars,
-                        EventId,
-                        ConcertId,
-                        QRId});
+                        EventType,
+                        EventId});
             return ((string)(results[0]));
         }
         
         /// <remarks/>
-        public void AddCommentAsync(System.DateTime CommentDate, int UserId, string CommentContent, int CommentStars, int EventId, int ConcertId, int QRId) {
-            this.AddCommentAsync(CommentDate, UserId, CommentContent, CommentStars, EventId, ConcertId, QRId, null);
+        public void AddCommentAsync(System.DateTime CommentDate, int UserId, string CommentContent, int CommentStars, string EventType, int EventId) {
+            this.AddCommentAsync(CommentDate, UserId, CommentContent, CommentStars, EventType, EventId, null);
         }
         
         /// <remarks/>
-        public void AddCommentAsync(System.DateTime CommentDate, int UserId, string CommentContent, int CommentStars, int EventId, int ConcertId, int QRId, object userState) {
+        public void AddCommentAsync(System.DateTime CommentDate, int UserId, string CommentContent, int CommentStars, string EventType, int EventId, object userState) {
             if ((this.AddCommentOperationCompleted == null)) {
                 this.AddCommentOperationCompleted = new System.Threading.SendOrPostCallback(this.OnAddCommentOperationCompleted);
             }
@@ -1883,9 +1882,8 @@ namespace InterfaceVers1.Services {
                         UserId,
                         CommentContent,
                         CommentStars,
-                        EventId,
-                        ConcertId,
-                        QRId}, this.AddCommentOperationCompleted, userState);
+                        EventType,
+                        EventId}, this.AddCommentOperationCompleted, userState);
         }
         
         private void OnAddCommentOperationCompleted(object arg) {
@@ -1897,26 +1895,25 @@ namespace InterfaceVers1.Services {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/UpdateComment", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public string UpdateComment(int CommentId, System.DateTime CommentDate, int UserId, string CommentContent, int CommentStars, int EventId, int ConcertId, int QRId) {
+        public string UpdateComment(int CommentId, System.DateTime CommentDate, int UserId, string CommentContent, int CommentStars, string EventType, int EventId) {
             object[] results = this.Invoke("UpdateComment", new object[] {
                         CommentId,
                         CommentDate,
                         UserId,
                         CommentContent,
                         CommentStars,
-                        EventId,
-                        ConcertId,
-                        QRId});
+                        EventType,
+                        EventId});
             return ((string)(results[0]));
         }
         
         /// <remarks/>
-        public void UpdateCommentAsync(int CommentId, System.DateTime CommentDate, int UserId, string CommentContent, int CommentStars, int EventId, int ConcertId, int QRId) {
-            this.UpdateCommentAsync(CommentId, CommentDate, UserId, CommentContent, CommentStars, EventId, ConcertId, QRId, null);
+        public void UpdateCommentAsync(int CommentId, System.DateTime CommentDate, int UserId, string CommentContent, int CommentStars, string EventType, int EventId) {
+            this.UpdateCommentAsync(CommentId, CommentDate, UserId, CommentContent, CommentStars, EventType, EventId, null);
         }
         
         /// <remarks/>
-        public void UpdateCommentAsync(int CommentId, System.DateTime CommentDate, int UserId, string CommentContent, int CommentStars, int EventId, int ConcertId, int QRId, object userState) {
+        public void UpdateCommentAsync(int CommentId, System.DateTime CommentDate, int UserId, string CommentContent, int CommentStars, string EventType, int EventId, object userState) {
             if ((this.UpdateCommentOperationCompleted == null)) {
                 this.UpdateCommentOperationCompleted = new System.Threading.SendOrPostCallback(this.OnUpdateCommentOperationCompleted);
             }
@@ -1926,9 +1923,8 @@ namespace InterfaceVers1.Services {
                         UserId,
                         CommentContent,
                         CommentStars,
-                        EventId,
-                        ConcertId,
-                        QRId}, this.UpdateCommentOperationCompleted, userState);
+                        EventType,
+                        EventId}, this.UpdateCommentOperationCompleted, userState);
         }
         
         private void OnUpdateCommentOperationCompleted(object arg) {
@@ -2081,15 +2077,13 @@ namespace InterfaceVers1.Services {
         
         private int userIdField;
         
+        private MyUser userField;
+        
         private string commentContentField;
         
         private int commentStarsField;
         
-        private int eventIdField;
-        
-        private int concertIdField;
-        
-        private int qRIdField;
+        private Event eventField;
         
         /// <remarks/>
         public int CommentId {
@@ -2122,6 +2116,16 @@ namespace InterfaceVers1.Services {
         }
         
         /// <remarks/>
+        public MyUser User {
+            get {
+                return this.userField;
+            }
+            set {
+                this.userField = value;
+            }
+        }
+        
+        /// <remarks/>
         public string CommentContent {
             get {
                 return this.commentContentField;
@@ -2142,161 +2146,12 @@ namespace InterfaceVers1.Services {
         }
         
         /// <remarks/>
-        public int EventId {
+        public Event Event {
             get {
-                return this.eventIdField;
+                return this.eventField;
             }
             set {
-                this.eventIdField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public int ConcertId {
-            get {
-                return this.concertIdField;
-            }
-            set {
-                this.concertIdField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public int QRId {
-            get {
-                return this.qRIdField;
-            }
-            set {
-                this.qRIdField = value;
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9221.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class QuestRoomDto {
-        
-        private int eventIdField;
-        
-        private string eventNameField;
-        
-        private int eventPriceField;
-        
-        private int placeIdField;
-        
-        private System.DateTime eventDateField;
-        
-        private string eventDescriptionField;
-        
-        private string eventImageField;
-        
-        private int qRAgeMinField;
-        
-        private int qRAgeMaxField;
-        
-        private bool availableField;
-        
-        /// <remarks/>
-        public int EventId {
-            get {
-                return this.eventIdField;
-            }
-            set {
-                this.eventIdField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string EventName {
-            get {
-                return this.eventNameField;
-            }
-            set {
-                this.eventNameField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public int EventPrice {
-            get {
-                return this.eventPriceField;
-            }
-            set {
-                this.eventPriceField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public int PlaceId {
-            get {
-                return this.placeIdField;
-            }
-            set {
-                this.placeIdField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public System.DateTime EventDate {
-            get {
-                return this.eventDateField;
-            }
-            set {
-                this.eventDateField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string EventDescription {
-            get {
-                return this.eventDescriptionField;
-            }
-            set {
-                this.eventDescriptionField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string EventImage {
-            get {
-                return this.eventImageField;
-            }
-            set {
-                this.eventImageField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public int QRAgeMin {
-            get {
-                return this.qRAgeMinField;
-            }
-            set {
-                this.qRAgeMinField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public int QRAgeMax {
-            get {
-                return this.qRAgeMaxField;
-            }
-            set {
-                this.qRAgeMaxField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public bool Available {
-            get {
-                return this.availableField;
-            }
-            set {
-                this.availableField = value;
+                this.eventField = value;
             }
         }
     }
@@ -2539,6 +2394,135 @@ namespace InterfaceVers1.Services {
             }
             set {
                 this.concertAmountOfTicketsField = value;
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9221.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class QuestRoomDto {
+        
+        private int eventIdField;
+        
+        private string eventNameField;
+        
+        private int eventPriceField;
+        
+        private int placeIdField;
+        
+        private System.DateTime eventDateField;
+        
+        private string eventDescriptionField;
+        
+        private string eventImageField;
+        
+        private int qRAgeMinField;
+        
+        private int qRAgeMaxField;
+        
+        private bool availableField;
+        
+        /// <remarks/>
+        public int EventId {
+            get {
+                return this.eventIdField;
+            }
+            set {
+                this.eventIdField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string EventName {
+            get {
+                return this.eventNameField;
+            }
+            set {
+                this.eventNameField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public int EventPrice {
+            get {
+                return this.eventPriceField;
+            }
+            set {
+                this.eventPriceField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public int PlaceId {
+            get {
+                return this.placeIdField;
+            }
+            set {
+                this.placeIdField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public System.DateTime EventDate {
+            get {
+                return this.eventDateField;
+            }
+            set {
+                this.eventDateField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string EventDescription {
+            get {
+                return this.eventDescriptionField;
+            }
+            set {
+                this.eventDescriptionField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string EventImage {
+            get {
+                return this.eventImageField;
+            }
+            set {
+                this.eventImageField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public int QRAgeMin {
+            get {
+                return this.qRAgeMinField;
+            }
+            set {
+                this.qRAgeMinField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public int QRAgeMax {
+            get {
+                return this.qRAgeMaxField;
+            }
+            set {
+                this.qRAgeMaxField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public bool Available {
+            get {
+                return this.availableField;
+            }
+            set {
+                this.availableField = value;
             }
         }
     }
