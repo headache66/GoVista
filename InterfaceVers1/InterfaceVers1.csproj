@@ -111,7 +111,6 @@
     <Content Include="MasterAdmin.Master" />
     <Content Include="AdminCustomer.aspx" />
     <Content Include="AdminComment.aspx" />
-    <Content Include="AdminVisa.aspx" />
     <Content Include="AdminPlace.aspx" />
     <Content Include="AdminEvent.aspx" />
     <Content Include="AdminConcert.aspx" />
@@ -281,13 +280,6 @@
     </Compile>
     <Compile Include="AdminComment.aspx.designer.cs">
       <DependentUpon>AdminComment.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="AdminVisa.aspx.cs">
-      <DependentUpon>AdminVisa.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="AdminVisa.aspx.designer.cs">
-      <DependentUpon>AdminVisa.aspx</DependentUpon>
     </Compile>
     <Compile Include="AdminPlace.aspx.cs">
       <DependentUpon>AdminPlace.aspx</DependentUpon>

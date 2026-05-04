@@ -197,43 +197,6 @@ namespace ProjectVers1
 
         #endregion
 
-        #region Visa 
-
-        [WebMethod]
-        public Visa GetVisaById (int VisaId)
-        {
-            Visa visa = new Visa(VisaId);
-            return visa;
-        }
-
-        [WebMethod] 
-        public List<Visa> GetTheVisas()
-        {
-            return Visa.GetaAllVisas();
-        }
-
-        [WebMethod] 
-        public string AddVisa(string VisaCardNum, DateTime VisaCardDate, int CustomerId)
-        {
-            Visa visa = new Visa(VisaCardNum, VisaCardDate, CustomerId);
-            return Visa.AddVisa(visa);
-        }
-
-        [WebMethod] 
-        public string UpdateVisa(int VisaId, string VisaCardNum, DateTime VisaCardDate, int CustomerId)
-        {
-            Visa visa = new Visa(VisaId, VisaCardNum, VisaCardDate, CustomerId);
-            return Visa.UpdateVisa(visa);
-        }
-
-        [WebMethod] 
-        public string DeleteVisa(int VisaId)
-        {
-            return Visa.DeleteVisa(new Visa(VisaId));
-        }
-
-        #endregion
-
         #region Event
         [WebMethod]
         public Event GetEventById(int EventId)
