@@ -1,0 +1,370 @@
+﻿body {
+    
+}
+
+.sec-1 {
+    background-size: cover;
+    background-image: url("/img/bg-Catalog-3.png");
+    background-attachment: fixed;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.sec-1 .container {
+    padding-top: 120px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.content-box {
+    width: 670px;
+    height: min-content;
+}
+
+.profile-menu {
+    width: 550px;
+    padding: 20px 60px;
+    border-radius: 5px;
+    background: #4c3341;
+    height: min-content;
+    display: flex;
+    justify-content: space-around;
+}
+
+.profile-menu a {
+    display: inline-block;
+    text-align: center;
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.7s;
+    font-size: 19px;
+    font-weight: 300;
+    text-decoration: none;
+    opacity: 90%;
+}
+
+.profile-menu a:hover {
+    scale: 105%;
+    opacity: 100%;
+}
+
+.profile-menu hr {
+    border: 1px solid #fff;
+    transform: rotate(90deg);
+    height: 0px;
+    width: 30px;
+}
+
+.profile-card {
+    width: 300px;
+    padding: 70px 30px 70px 30px;
+    background: #fff;
+    border-radius: 5px;
+    box-shadow: 20px 18px 18px -3px #55454ed9;
+    height: min-content;
+}
+
+.profile-card .i-box {
+    width: 100%;
+    text-align: center;
+}
+
+.profile-card .i-box i {
+    font-size: 120px;
+    color: #6d5c66;
+    padding: 0 0 5px 0;
+    margin:0;
+    transition: 0.7s;
+}
+
+.profile-card .text-box {
+    width: 100%;
+
+}
+
+.profile-card .lbl {
+    padding: 0;
+    margin: 0;
+}
+
+.profile-card .text-box p {
+    font-size: 20px;
+    color: #4c3341;
+    margin: 0;
+    padding: 0 0 10px 0;
+}
+
+.profile-card .text-box h3 {
+    text-align: center;
+    font-size: 30px;
+    color: #4c3341;
+    margin-top: 10px;
+}
+
+.but {
+    background-color: #4c3341;
+    display: block;
+    text-align: center;
+    padding: 12px 50px;
+    margin-top: 25px !important;
+    margin: auto;
+    border: none;
+    margin-bottom: 0px;
+    border-radius: 500px;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.7s;
+    font-size: 18px;
+}
+
+.but:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 13px 5px -7px #55454ec0;
+    scale: 103%;
+}
+
+.customer-information {
+    width: 610px;
+    padding: 40px 30px 45px 30px;
+    background-color: #fff;
+    border-radius: 5px;
+    margin: 20px 0 0 0;
+    box-shadow: 20px 18px 18px -3px #55454ed9;
+    height: contain;
+}
+
+.customer-information p {
+    font-size: 18px;
+    color: #4c3341;
+    margin: 0;
+    padding: 0 0 10px 0;
+}
+
+.customer-information h3 {
+    text-align: center;
+    font-size: 30px;
+    margin: 0 0 20px 0;
+    color: #55454e;
+    padding: 0;
+}
+
+.customer-information hr {
+    width: 100%;
+    height: 0;
+    border: 0px solid #55454e;
+    margin: auto;
+    margin-bottom: 30px;
+    display: none;
+}
+
+.customer-information .but {
+    margin-top: 10px !important; 
+}
+
+.error-message-box {
+    margin-top: -45px !important;
+    position:absolute;
+    width: 610px;
+    display: flex;
+    justify-content: center;
+    height: min-content;
+}
+
+.error-message {
+    font-size: 20px;
+}
+
+.comments-block {
+    margin: 20px 0 40px 0;
+}
+
+.comments-block .card {
+    width: 610px;
+    padding: 25px 30px 45px 30px;
+    background: #fff;
+    border-radius: 5px;
+    margin: 0 0 20px 0;
+    box-shadow: 20px 18px 18px -3px #55454ed9;
+
+}
+
+.comments-block .card .content {
+    padding: 0;
+    margin: 0 0 10px 0;
+}
+
+.comments-block .user-date-box {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    margin: 0 0 5px 0;
+}
+
+.comments-block .user-date-box p {
+    padding: 5px 0 0 0;
+    margin: 0;
+}
+
+.comments-block .user {
+    width: 400px;
+    height: 30px;
+    display: inline-flex;
+    justify-content: flex-start;
+    padding: 0;
+    margin: 0;
+}
+
+.comments-block .user i {
+    font-size: 30px;
+    color: #55454e;
+    display: inline;
+}
+
+.comments-block .user h-box {
+    height: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-items: center;
+}
+
+.comments-block .user h4 {
+    margin: 0;
+    padding: 5px 0 0 10px;
+    font-size: 18px;
+    color: #55454e;
+}
+
+.comments-block .stars {
+    margin: 0 0 10px 0;
+}
+
+.comments-block .stars i {
+    font-size: 16px;
+    margin: 0 2px 0 0;
+    color: gold;
+}
+
+.comments-block h5 {
+    padding: 0;
+    margin: 10px 0 -10px 0;
+    font-size: 20px;
+    color: #55454e;
+    text-align: center;
+    font-weight: 500;
+}
+
+.comments-block p {
+    font-size: 18px;
+    color: #55454e;
+    padding: 0;
+    margin: 0;
+}
+
+.comments-block .event {
+    float: right !important;
+    font-style: italic;
+    color: #6d5c66;
+}
+
+.tickets-block {
+    margin: 20px 0 40px 0;
+}
+
+.tickets-block .message-box {
+    width: 670px;
+    border-radius: 5px;
+    background: #fff;
+    padding: 35px 0 35px 0;
+    box-shadow: 20px 18px 18px -3px #55454ed9;
+    text-align: center;
+
+}
+
+.tickets-block .message-box .lbl {
+    color: #55454e;
+    font-size: 20px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.tickets-block .card {
+    width: 670px;
+    margin: 0 0 20px 0;
+    box-shadow: 20px 18px 18px -3px #55454ed9;
+    height: min-content;
+    max-height: 230px;
+    display: flex;
+    justify-content: space-between;
+    background: #fff;
+    border-radius: 5px;
+}
+
+.tickets-block .img-box {
+    height: contain;
+    width: 300px;
+
+}
+
+.tickets-block img {
+    width: 300px;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5px 0 0 5px;
+    margin: 0;
+}
+
+.tickets-block .text-box {
+    width: 320px;
+    background: #fff;
+    padding: 25px 25px;
+    border-radius: 0 5px 5px 0;
+
+}
+
+.tickets-block h4 {
+    padding: 0 0 10px 0;
+    margin: 0;
+    font-size: 22px;
+    color: #4c3341;
+    text-align: start;
+}
+
+.tickets-block p {
+    font-size: 18px;
+    color: #55454e;
+    padding: 0 0 10px 0;
+    margin: 0;
+}
+
+.tickets-block .event {
+    float: right !important;
+    font-style: italic;
+    color: #6d5c66;
+}
+
+.tickets-block .price {
+    padding: 0 0 5px 0;
+
+}
+
+.delete-button {
+    width: 46px;
+    height: 46px;
+    align-content: center;
+    text-align: center;
+    border: none;
+    outline: none;
+    border-radius: 100%;
+    background-color: #de4747;
+    display: block;
+    cursor: pointer;
+    float: right;
+    display: block;
+}
+
+.delete-button i  {
+    color: #fff;
+    font-size: 20px;
+}

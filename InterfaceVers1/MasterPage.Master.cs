@@ -29,12 +29,14 @@ namespace InterfaceVers1
 
             lnkAdmin.Visible = false;
             btnLogout.Visible = false;
+            btnProfile.Visible = false;
 
             if (Session["User"] != null)
             {
                 btnLogout.Visible = true;
                 btnSignup.Visible = false;
                 btnLogin.Visible = false;
+                btnProfile.Visible = true;
 
                 MyUser currentUser = (MyUser)Session["User"];
 
@@ -65,6 +67,11 @@ namespace InterfaceVers1
             Response.Redirect("SignUp.aspx");
         }
 
+        protected void btnProfile_Click(object sender, EventArgs e)
+        {
+
+            Response.Redirect("ProfileCustomer.aspx");
+        }
 
         protected void SendToHomePage (object sender, EventArgs e)
         {

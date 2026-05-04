@@ -125,11 +125,29 @@ namespace InterfaceVers1.Services {
         
         private System.Threading.SendOrPostCallback GetTheCommentsOperationCompleted;
         
+        private System.Threading.SendOrPostCallback GetUsersCommentsOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetCommentsAboutEventOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback IfUserCommentedAboutEventOperationCompleted;
+        
         private System.Threading.SendOrPostCallback AddCommentOperationCompleted;
         
         private System.Threading.SendOrPostCallback UpdateCommentOperationCompleted;
         
         private System.Threading.SendOrPostCallback DeleteCommentOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetTicketByIdOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetTheTicketsOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetCustomersTicketsOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetTicketsForEventOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback AddTicketOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback DeleteTicketOperationCompleted;
         
         private bool useDefaultCredentialsSetExplicitly;
         
@@ -314,6 +332,15 @@ namespace InterfaceVers1.Services {
         public event GetTheCommentsCompletedEventHandler GetTheCommentsCompleted;
         
         /// <remarks/>
+        public event GetUsersCommentsCompletedEventHandler GetUsersCommentsCompleted;
+        
+        /// <remarks/>
+        public event GetCommentsAboutEventCompletedEventHandler GetCommentsAboutEventCompleted;
+        
+        /// <remarks/>
+        public event IfUserCommentedAboutEventCompletedEventHandler IfUserCommentedAboutEventCompleted;
+        
+        /// <remarks/>
         public event AddCommentCompletedEventHandler AddCommentCompleted;
         
         /// <remarks/>
@@ -321,6 +348,24 @@ namespace InterfaceVers1.Services {
         
         /// <remarks/>
         public event DeleteCommentCompletedEventHandler DeleteCommentCompleted;
+        
+        /// <remarks/>
+        public event GetTicketByIdCompletedEventHandler GetTicketByIdCompleted;
+        
+        /// <remarks/>
+        public event GetTheTicketsCompletedEventHandler GetTheTicketsCompleted;
+        
+        /// <remarks/>
+        public event GetCustomersTicketsCompletedEventHandler GetCustomersTicketsCompleted;
+        
+        /// <remarks/>
+        public event GetTicketsForEventCompletedEventHandler GetTicketsForEventCompleted;
+        
+        /// <remarks/>
+        public event AddTicketCompletedEventHandler AddTicketCompleted;
+        
+        /// <remarks/>
+        public event DeleteTicketCompletedEventHandler DeleteTicketCompleted;
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetFirstUser", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
@@ -1855,6 +1900,99 @@ namespace InterfaceVers1.Services {
         }
         
         /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetUsersComments", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public Comment[] GetUsersComments(int UserId) {
+            object[] results = this.Invoke("GetUsersComments", new object[] {
+                        UserId});
+            return ((Comment[])(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetUsersCommentsAsync(int UserId) {
+            this.GetUsersCommentsAsync(UserId, null);
+        }
+        
+        /// <remarks/>
+        public void GetUsersCommentsAsync(int UserId, object userState) {
+            if ((this.GetUsersCommentsOperationCompleted == null)) {
+                this.GetUsersCommentsOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetUsersCommentsOperationCompleted);
+            }
+            this.InvokeAsync("GetUsersComments", new object[] {
+                        UserId}, this.GetUsersCommentsOperationCompleted, userState);
+        }
+        
+        private void OnGetUsersCommentsOperationCompleted(object arg) {
+            if ((this.GetUsersCommentsCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetUsersCommentsCompleted(this, new GetUsersCommentsCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetCommentsAboutEvent", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public Comment[] GetCommentsAboutEvent(int EventId, string EventType) {
+            object[] results = this.Invoke("GetCommentsAboutEvent", new object[] {
+                        EventId,
+                        EventType});
+            return ((Comment[])(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetCommentsAboutEventAsync(int EventId, string EventType) {
+            this.GetCommentsAboutEventAsync(EventId, EventType, null);
+        }
+        
+        /// <remarks/>
+        public void GetCommentsAboutEventAsync(int EventId, string EventType, object userState) {
+            if ((this.GetCommentsAboutEventOperationCompleted == null)) {
+                this.GetCommentsAboutEventOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetCommentsAboutEventOperationCompleted);
+            }
+            this.InvokeAsync("GetCommentsAboutEvent", new object[] {
+                        EventId,
+                        EventType}, this.GetCommentsAboutEventOperationCompleted, userState);
+        }
+        
+        private void OnGetCommentsAboutEventOperationCompleted(object arg) {
+            if ((this.GetCommentsAboutEventCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetCommentsAboutEventCompleted(this, new GetCommentsAboutEventCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/IfUserCommentedAboutEvent", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public bool IfUserCommentedAboutEvent(int UserId, int EventId, string EventType) {
+            object[] results = this.Invoke("IfUserCommentedAboutEvent", new object[] {
+                        UserId,
+                        EventId,
+                        EventType});
+            return ((bool)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void IfUserCommentedAboutEventAsync(int UserId, int EventId, string EventType) {
+            this.IfUserCommentedAboutEventAsync(UserId, EventId, EventType, null);
+        }
+        
+        /// <remarks/>
+        public void IfUserCommentedAboutEventAsync(int UserId, int EventId, string EventType, object userState) {
+            if ((this.IfUserCommentedAboutEventOperationCompleted == null)) {
+                this.IfUserCommentedAboutEventOperationCompleted = new System.Threading.SendOrPostCallback(this.OnIfUserCommentedAboutEventOperationCompleted);
+            }
+            this.InvokeAsync("IfUserCommentedAboutEvent", new object[] {
+                        UserId,
+                        EventId,
+                        EventType}, this.IfUserCommentedAboutEventOperationCompleted, userState);
+        }
+        
+        private void OnIfUserCommentedAboutEventOperationCompleted(object arg) {
+            if ((this.IfUserCommentedAboutEventCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.IfUserCommentedAboutEventCompleted(this, new IfUserCommentedAboutEventCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/AddComment", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
         public string AddComment(System.DateTime CommentDate, int UserId, string CommentContent, int CommentStars, string EventType, int EventId) {
             object[] results = this.Invoke("AddComment", new object[] {
@@ -1964,6 +2102,184 @@ namespace InterfaceVers1.Services {
         }
         
         /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetTicketById", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public Ticket GetTicketById(int TicketId) {
+            object[] results = this.Invoke("GetTicketById", new object[] {
+                        TicketId});
+            return ((Ticket)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetTicketByIdAsync(int TicketId) {
+            this.GetTicketByIdAsync(TicketId, null);
+        }
+        
+        /// <remarks/>
+        public void GetTicketByIdAsync(int TicketId, object userState) {
+            if ((this.GetTicketByIdOperationCompleted == null)) {
+                this.GetTicketByIdOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetTicketByIdOperationCompleted);
+            }
+            this.InvokeAsync("GetTicketById", new object[] {
+                        TicketId}, this.GetTicketByIdOperationCompleted, userState);
+        }
+        
+        private void OnGetTicketByIdOperationCompleted(object arg) {
+            if ((this.GetTicketByIdCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetTicketByIdCompleted(this, new GetTicketByIdCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetTheTickets", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public Ticket[] GetTheTickets() {
+            object[] results = this.Invoke("GetTheTickets", new object[0]);
+            return ((Ticket[])(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetTheTicketsAsync() {
+            this.GetTheTicketsAsync(null);
+        }
+        
+        /// <remarks/>
+        public void GetTheTicketsAsync(object userState) {
+            if ((this.GetTheTicketsOperationCompleted == null)) {
+                this.GetTheTicketsOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetTheTicketsOperationCompleted);
+            }
+            this.InvokeAsync("GetTheTickets", new object[0], this.GetTheTicketsOperationCompleted, userState);
+        }
+        
+        private void OnGetTheTicketsOperationCompleted(object arg) {
+            if ((this.GetTheTicketsCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetTheTicketsCompleted(this, new GetTheTicketsCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetCustomersTickets", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public Ticket[] GetCustomersTickets(int CustomerId) {
+            object[] results = this.Invoke("GetCustomersTickets", new object[] {
+                        CustomerId});
+            return ((Ticket[])(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetCustomersTicketsAsync(int CustomerId) {
+            this.GetCustomersTicketsAsync(CustomerId, null);
+        }
+        
+        /// <remarks/>
+        public void GetCustomersTicketsAsync(int CustomerId, object userState) {
+            if ((this.GetCustomersTicketsOperationCompleted == null)) {
+                this.GetCustomersTicketsOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetCustomersTicketsOperationCompleted);
+            }
+            this.InvokeAsync("GetCustomersTickets", new object[] {
+                        CustomerId}, this.GetCustomersTicketsOperationCompleted, userState);
+        }
+        
+        private void OnGetCustomersTicketsOperationCompleted(object arg) {
+            if ((this.GetCustomersTicketsCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetCustomersTicketsCompleted(this, new GetCustomersTicketsCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetTicketsForEvent", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public Ticket[] GetTicketsForEvent(int EventId, string EventType) {
+            object[] results = this.Invoke("GetTicketsForEvent", new object[] {
+                        EventId,
+                        EventType});
+            return ((Ticket[])(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetTicketsForEventAsync(int EventId, string EventType) {
+            this.GetTicketsForEventAsync(EventId, EventType, null);
+        }
+        
+        /// <remarks/>
+        public void GetTicketsForEventAsync(int EventId, string EventType, object userState) {
+            if ((this.GetTicketsForEventOperationCompleted == null)) {
+                this.GetTicketsForEventOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetTicketsForEventOperationCompleted);
+            }
+            this.InvokeAsync("GetTicketsForEvent", new object[] {
+                        EventId,
+                        EventType}, this.GetTicketsForEventOperationCompleted, userState);
+        }
+        
+        private void OnGetTicketsForEventOperationCompleted(object arg) {
+            if ((this.GetTicketsForEventCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetTicketsForEventCompleted(this, new GetTicketsForEventCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/AddTicket", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public string AddTicket(string EventType, int EventId, int CustomerId) {
+            object[] results = this.Invoke("AddTicket", new object[] {
+                        EventType,
+                        EventId,
+                        CustomerId});
+            return ((string)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void AddTicketAsync(string EventType, int EventId, int CustomerId) {
+            this.AddTicketAsync(EventType, EventId, CustomerId, null);
+        }
+        
+        /// <remarks/>
+        public void AddTicketAsync(string EventType, int EventId, int CustomerId, object userState) {
+            if ((this.AddTicketOperationCompleted == null)) {
+                this.AddTicketOperationCompleted = new System.Threading.SendOrPostCallback(this.OnAddTicketOperationCompleted);
+            }
+            this.InvokeAsync("AddTicket", new object[] {
+                        EventType,
+                        EventId,
+                        CustomerId}, this.AddTicketOperationCompleted, userState);
+        }
+        
+        private void OnAddTicketOperationCompleted(object arg) {
+            if ((this.AddTicketCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.AddTicketCompleted(this, new AddTicketCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/DeleteTicket", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public string DeleteTicket(int TicketId) {
+            object[] results = this.Invoke("DeleteTicket", new object[] {
+                        TicketId});
+            return ((string)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void DeleteTicketAsync(int TicketId) {
+            this.DeleteTicketAsync(TicketId, null);
+        }
+        
+        /// <remarks/>
+        public void DeleteTicketAsync(int TicketId, object userState) {
+            if ((this.DeleteTicketOperationCompleted == null)) {
+                this.DeleteTicketOperationCompleted = new System.Threading.SendOrPostCallback(this.OnDeleteTicketOperationCompleted);
+            }
+            this.InvokeAsync("DeleteTicket", new object[] {
+                        TicketId}, this.DeleteTicketOperationCompleted, userState);
+        }
+        
+        private void OnDeleteTicketOperationCompleted(object arg) {
+            if ((this.DeleteTicketCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.DeleteTicketCompleted(this, new DeleteTicketCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
         public new void CancelAsync(object userState) {
             base.CancelAsync(userState);
         }
@@ -2069,49 +2385,102 @@ namespace InterfaceVers1.Services {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class Comment {
+    public partial class Ticket {
         
-        private int commentIdField;
+        private int ticketIdField;
         
-        private System.DateTime commentDateField;
-        
-        private int userIdField;
-        
-        private MyUser userField;
-        
-        private string commentContentField;
-        
-        private int commentStarsField;
+        private Customer customerField;
         
         private Event eventField;
         
         /// <remarks/>
-        public int CommentId {
+        public int TicketId {
             get {
-                return this.commentIdField;
+                return this.ticketIdField;
             }
             set {
-                this.commentIdField = value;
+                this.ticketIdField = value;
             }
         }
         
         /// <remarks/>
-        public System.DateTime CommentDate {
+        public Customer Customer {
             get {
-                return this.commentDateField;
+                return this.customerField;
             }
             set {
-                this.commentDateField = value;
+                this.customerField = value;
             }
         }
         
         /// <remarks/>
-        public int UserId {
+        public Event Event {
             get {
-                return this.userIdField;
+                return this.eventField;
             }
             set {
-                this.userIdField = value;
+                this.eventField = value;
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9221.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class Customer {
+        
+        private int customerIdField;
+        
+        private string customerFNameField;
+        
+        private string customerLNameField;
+        
+        private string customerAdressField;
+        
+        private MyUser userField;
+        
+        private string customerPassportField;
+        
+        /// <remarks/>
+        public int CustomerId {
+            get {
+                return this.customerIdField;
+            }
+            set {
+                this.customerIdField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string CustomerFName {
+            get {
+                return this.customerFNameField;
+            }
+            set {
+                this.customerFNameField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string CustomerLName {
+            get {
+                return this.customerLNameField;
+            }
+            set {
+                this.customerLNameField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string CustomerAdress {
+            get {
+                return this.customerAdressField;
+            }
+            set {
+                this.customerAdressField = value;
             }
         }
         
@@ -2126,32 +2495,12 @@ namespace InterfaceVers1.Services {
         }
         
         /// <remarks/>
-        public string CommentContent {
+        public string CustomerPassport {
             get {
-                return this.commentContentField;
+                return this.customerPassportField;
             }
             set {
-                this.commentContentField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public int CommentStars {
-            get {
-                return this.commentStarsField;
-            }
-            set {
-                this.commentStarsField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public Event Event {
-            get {
-                return this.eventField;
-            }
-            set {
-                this.eventField = value;
+                this.customerPassportField = value;
             }
         }
     }
@@ -2404,6 +2753,87 @@ namespace InterfaceVers1.Services {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class Comment {
+        
+        private int commentIdField;
+        
+        private System.DateTime commentDateField;
+        
+        private MyUser userField;
+        
+        private string commentContentField;
+        
+        private int commentStarsField;
+        
+        private Event eventField;
+        
+        /// <remarks/>
+        public int CommentId {
+            get {
+                return this.commentIdField;
+            }
+            set {
+                this.commentIdField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public System.DateTime CommentDate {
+            get {
+                return this.commentDateField;
+            }
+            set {
+                this.commentDateField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public MyUser User {
+            get {
+                return this.userField;
+            }
+            set {
+                this.userField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string CommentContent {
+            get {
+                return this.commentContentField;
+            }
+            set {
+                this.commentContentField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public int CommentStars {
+            get {
+                return this.commentStarsField;
+            }
+            set {
+                this.commentStarsField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public Event Event {
+            get {
+                return this.eventField;
+            }
+            set {
+                this.eventField = value;
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9221.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
     public partial class QuestRoomDto {
         
         private int eventIdField;
@@ -2580,87 +3010,6 @@ namespace InterfaceVers1.Services {
             }
             set {
                 this.customerField = value;
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.9221.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class Customer {
-        
-        private int customerIdField;
-        
-        private string customerFNameField;
-        
-        private string customerLNameField;
-        
-        private string customerAdressField;
-        
-        private MyUser userField;
-        
-        private string customerPassportField;
-        
-        /// <remarks/>
-        public int CustomerId {
-            get {
-                return this.customerIdField;
-            }
-            set {
-                this.customerIdField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string CustomerFName {
-            get {
-                return this.customerFNameField;
-            }
-            set {
-                this.customerFNameField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string CustomerLName {
-            get {
-                return this.customerLNameField;
-            }
-            set {
-                this.customerLNameField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string CustomerAdress {
-            get {
-                return this.customerAdressField;
-            }
-            set {
-                this.customerAdressField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public MyUser User {
-            get {
-                return this.userField;
-            }
-            set {
-                this.userField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string CustomerPassport {
-            get {
-                return this.customerPassportField;
-            }
-            set {
-                this.customerPassportField = value;
             }
         }
     }
@@ -3915,6 +4264,84 @@ namespace InterfaceVers1.Services {
     
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
+    public delegate void GetUsersCommentsCompletedEventHandler(object sender, GetUsersCommentsCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetUsersCommentsCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetUsersCommentsCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public Comment[] Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((Comment[])(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
+    public delegate void GetCommentsAboutEventCompletedEventHandler(object sender, GetCommentsAboutEventCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetCommentsAboutEventCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetCommentsAboutEventCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public Comment[] Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((Comment[])(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
+    public delegate void IfUserCommentedAboutEventCompletedEventHandler(object sender, IfUserCommentedAboutEventCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class IfUserCommentedAboutEventCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal IfUserCommentedAboutEventCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public bool Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((bool)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
     public delegate void AddCommentCompletedEventHandler(object sender, AddCommentCompletedEventArgs e);
     
     /// <remarks/>
@@ -3978,6 +4405,162 @@ namespace InterfaceVers1.Services {
         private object[] results;
         
         internal DeleteCommentCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public string Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
+    public delegate void GetTicketByIdCompletedEventHandler(object sender, GetTicketByIdCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetTicketByIdCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetTicketByIdCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public Ticket Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((Ticket)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
+    public delegate void GetTheTicketsCompletedEventHandler(object sender, GetTheTicketsCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetTheTicketsCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetTheTicketsCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public Ticket[] Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((Ticket[])(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
+    public delegate void GetCustomersTicketsCompletedEventHandler(object sender, GetCustomersTicketsCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetCustomersTicketsCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetCustomersTicketsCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public Ticket[] Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((Ticket[])(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
+    public delegate void GetTicketsForEventCompletedEventHandler(object sender, GetTicketsForEventCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetTicketsForEventCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetTicketsForEventCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public Ticket[] Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((Ticket[])(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
+    public delegate void AddTicketCompletedEventHandler(object sender, AddTicketCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class AddTicketCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal AddTicketCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public string Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
+    public delegate void DeleteTicketCompletedEventHandler(object sender, DeleteTicketCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.9221.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class DeleteTicketCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal DeleteTicketCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
                 base(exception, cancelled, userState) {
             this.results = results;
         }

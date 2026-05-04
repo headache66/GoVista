@@ -12,6 +12,7 @@ html {
 .container {
     width: 1050px;
     height: 100%;
+    margin: auto;
 }
 
 .navbar {
@@ -43,7 +44,7 @@ html {
 }
 
 .navbar .nav-container {
-    width: 600px;
+    width: 800px;
     display: flex;
     justify-content: flex-end;
     padding: 12px 0 13px 0;
@@ -57,11 +58,18 @@ html {
     cursor: pointer;
     opacity: 85%;
     transition: 0.7s;
+    margin: 0 0 0 30px;
+    display: block;
 }
 
 .navbar a:hover {
     opacity: 100%;
     scale: 110%;
+}
+
+.nav-a i {
+    font-size: 27px !important;
+    margin-top: 1px;
 }
 
 .adm-but-box a {
@@ -71,17 +79,54 @@ html {
     text-decoration: none;
     padding: 12px 45px 12px 45px;
     text-align: center;
-    border: 2px solid #fff;
     border-radius: 300px;
     background-color: #4c3341;
     color: #fff;
     font-size: 20px;
     cursor: pointer;
     transition: 0.7s;
-    top: 85vh;
-    left: 80vw;
+    bottom: 50px;
+    right: 30px;
 }
 
 .adm-but-box a:hover {
     scale: 105%;
+}
+
+.footer {
+    background: #4c3341;
+    width: 100%;
+    padding: 20px 0 50px 0;
+}
+
+.footer .content-box {
+    width: 400px !important;
+    margin: auto;
+
+}
+
+.footer .content-box .logo-container {
+    width: 80px;
+    margin: auto;
+}
+
+.footer img {
+    width: 100%;
+}
+
+.footer .content-box .text-box {
+    width: 100%;
+}
+
+.footer h3, .footer h4 {
+    color: #fff;
+    font-weight: 500;
+    font-size: 16px;
+    text-align: center;
+    margin: 0 ;
+}
+
+.footer h4 {
+    margin: -20px 0 5px 0 !important;
+    padding: 0;
 }

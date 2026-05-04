@@ -109,7 +109,7 @@ function createEvent(event) {
         </div>
         <p class="description">${ShorterDescription(event.EventDescription)}</p>
         <img src="${event.EventImage}"/>
-        <button>Read More</button>
+        <a href='EventDetails.aspx?EventId=${event.EventId}&type=event'>Read More</a>
     `;
 
     return div;
@@ -128,7 +128,7 @@ function createConcert(concert) {
         </div>
         <p class="description">${ShorterDescription(concert.EventDescription)}</p>
         <img src="${concert.EventImage}"/>
-        <button>Read More</button>
+        <a href='EventDetails.aspx?EventId=${concert.EventId}&type=concert'>Read More</a>
     `;
 
     return div;
@@ -149,7 +149,7 @@ function createQR(qr) {
         </div>
         <p class="description">${ShorterDescription(qr.EventDescription)}</p>
         <img src="${qr.EventImage}"/>
-        <button>Read More</button>
+        <a href='EventDetails.aspx?EventId=${qr.EventId}&type=qr'>Read More</a>
     `;
 
     return div;

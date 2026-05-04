@@ -822,7 +822,6 @@
         <s:sequence>
           <s:element minOccurs="1" maxOccurs="1" name="CommentId" type="s:int" />
           <s:element minOccurs="1" maxOccurs="1" name="CommentDate" type="s:dateTime" />
-          <s:element minOccurs="1" maxOccurs="1" name="UserId" type="s:int" />
           <s:element minOccurs="0" maxOccurs="1" name="User" type="tns:MyUser" />
           <s:element minOccurs="0" maxOccurs="1" name="CommentContent" type="s:string" />
           <s:element minOccurs="1" maxOccurs="1" name="CommentStars" type="s:int" />
@@ -844,6 +843,51 @@
           <s:element minOccurs="0" maxOccurs="unbounded" name="Comment" nillable="true" type="tns:Comment" />
         </s:sequence>
       </s:complexType>
+      <s:element name="GetUsersComments">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UserId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUsersCommentsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUsersCommentsResult" type="tns:ArrayOfComment" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCommentsAboutEvent">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="EventId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="EventType" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCommentsAboutEventResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCommentsAboutEventResult" type="tns:ArrayOfComment" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IfUserCommentedAboutEvent">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UserId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="EventType" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IfUserCommentedAboutEventResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IfUserCommentedAboutEventResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
       <s:element name="AddComment">
         <s:complexType>
           <s:sequence>
@@ -894,6 +938,101 @@
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="0" maxOccurs="1" name="DeleteCommentResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTicketById">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="TicketId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTicketByIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTicketByIdResult" type="tns:Ticket" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="Ticket">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="TicketId" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Customer" type="tns:Customer" />
+          <s:element minOccurs="0" maxOccurs="1" name="Event" type="tns:Event" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetTheTickets">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetTheTicketsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTheTicketsResult" type="tns:ArrayOfTicket" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfTicket">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Ticket" nillable="true" type="tns:Ticket" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetCustomersTickets">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CustomerId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomersTicketsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCustomersTicketsResult" type="tns:ArrayOfTicket" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTicketsForEvent">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="EventId" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="EventType" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTicketsForEventResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTicketsForEventResult" type="tns:ArrayOfTicket" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddTicket">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EventType" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventId" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="CustomerId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddTicketResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AddTicketResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteTicket">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="TicketId" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteTicketResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteTicketResult" type="s:string" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -1187,6 +1326,24 @@
   <wsdl:message name="GetTheCommentsSoapOut">
     <wsdl:part name="parameters" element="tns:GetTheCommentsResponse" />
   </wsdl:message>
+  <wsdl:message name="GetUsersCommentsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUsersComments" />
+  </wsdl:message>
+  <wsdl:message name="GetUsersCommentsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUsersCommentsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCommentsAboutEventSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCommentsAboutEvent" />
+  </wsdl:message>
+  <wsdl:message name="GetCommentsAboutEventSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCommentsAboutEventResponse" />
+  </wsdl:message>
+  <wsdl:message name="IfUserCommentedAboutEventSoapIn">
+    <wsdl:part name="parameters" element="tns:IfUserCommentedAboutEvent" />
+  </wsdl:message>
+  <wsdl:message name="IfUserCommentedAboutEventSoapOut">
+    <wsdl:part name="parameters" element="tns:IfUserCommentedAboutEventResponse" />
+  </wsdl:message>
   <wsdl:message name="AddCommentSoapIn">
     <wsdl:part name="parameters" element="tns:AddComment" />
   </wsdl:message>
@@ -1204,6 +1361,42 @@
   </wsdl:message>
   <wsdl:message name="DeleteCommentSoapOut">
     <wsdl:part name="parameters" element="tns:DeleteCommentResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTicketByIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetTicketById" />
+  </wsdl:message>
+  <wsdl:message name="GetTicketByIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetTicketByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTheTicketsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetTheTickets" />
+  </wsdl:message>
+  <wsdl:message name="GetTheTicketsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetTheTicketsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomersTicketsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCustomersTickets" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomersTicketsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCustomersTicketsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTicketsForEventSoapIn">
+    <wsdl:part name="parameters" element="tns:GetTicketsForEvent" />
+  </wsdl:message>
+  <wsdl:message name="GetTicketsForEventSoapOut">
+    <wsdl:part name="parameters" element="tns:GetTicketsForEventResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddTicketSoapIn">
+    <wsdl:part name="parameters" element="tns:AddTicket" />
+  </wsdl:message>
+  <wsdl:message name="AddTicketSoapOut">
+    <wsdl:part name="parameters" element="tns:AddTicketResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteTicketSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteTicket" />
+  </wsdl:message>
+  <wsdl:message name="DeleteTicketSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteTicketResponse" />
   </wsdl:message>
   <wsdl:portType name="WebServiceSoap">
     <wsdl:operation name="GetFirstUser">
@@ -1398,6 +1591,18 @@
       <wsdl:input message="tns:GetTheCommentsSoapIn" />
       <wsdl:output message="tns:GetTheCommentsSoapOut" />
     </wsdl:operation>
+    <wsdl:operation name="GetUsersComments">
+      <wsdl:input message="tns:GetUsersCommentsSoapIn" />
+      <wsdl:output message="tns:GetUsersCommentsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCommentsAboutEvent">
+      <wsdl:input message="tns:GetCommentsAboutEventSoapIn" />
+      <wsdl:output message="tns:GetCommentsAboutEventSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IfUserCommentedAboutEvent">
+      <wsdl:input message="tns:IfUserCommentedAboutEventSoapIn" />
+      <wsdl:output message="tns:IfUserCommentedAboutEventSoapOut" />
+    </wsdl:operation>
     <wsdl:operation name="AddComment">
       <wsdl:input message="tns:AddCommentSoapIn" />
       <wsdl:output message="tns:AddCommentSoapOut" />
@@ -1409,6 +1614,30 @@
     <wsdl:operation name="DeleteComment">
       <wsdl:input message="tns:DeleteCommentSoapIn" />
       <wsdl:output message="tns:DeleteCommentSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTicketById">
+      <wsdl:input message="tns:GetTicketByIdSoapIn" />
+      <wsdl:output message="tns:GetTicketByIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTheTickets">
+      <wsdl:input message="tns:GetTheTicketsSoapIn" />
+      <wsdl:output message="tns:GetTheTicketsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomersTickets">
+      <wsdl:input message="tns:GetCustomersTicketsSoapIn" />
+      <wsdl:output message="tns:GetCustomersTicketsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTicketsForEvent">
+      <wsdl:input message="tns:GetTicketsForEventSoapIn" />
+      <wsdl:output message="tns:GetTicketsForEventSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddTicket">
+      <wsdl:input message="tns:AddTicketSoapIn" />
+      <wsdl:output message="tns:AddTicketSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteTicket">
+      <wsdl:input message="tns:DeleteTicketSoapIn" />
+      <wsdl:output message="tns:DeleteTicketSoapOut" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WebServiceSoap" type="tns:WebServiceSoap">
@@ -1845,6 +2074,33 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="GetUsersComments">
+      <soap:operation soapAction="http://tempuri.org/GetUsersComments" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCommentsAboutEvent">
+      <soap:operation soapAction="http://tempuri.org/GetCommentsAboutEvent" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IfUserCommentedAboutEvent">
+      <soap:operation soapAction="http://tempuri.org/IfUserCommentedAboutEvent" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="AddComment">
       <soap:operation soapAction="http://tempuri.org/AddComment" style="document" />
       <wsdl:input>
@@ -1865,6 +2121,60 @@
     </wsdl:operation>
     <wsdl:operation name="DeleteComment">
       <soap:operation soapAction="http://tempuri.org/DeleteComment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTicketById">
+      <soap:operation soapAction="http://tempuri.org/GetTicketById" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTheTickets">
+      <soap:operation soapAction="http://tempuri.org/GetTheTickets" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomersTickets">
+      <soap:operation soapAction="http://tempuri.org/GetCustomersTickets" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTicketsForEvent">
+      <soap:operation soapAction="http://tempuri.org/GetTicketsForEvent" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddTicket">
+      <soap:operation soapAction="http://tempuri.org/AddTicket" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteTicket">
+      <soap:operation soapAction="http://tempuri.org/DeleteTicket" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -2307,6 +2617,33 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="GetUsersComments">
+      <soap12:operation soapAction="http://tempuri.org/GetUsersComments" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCommentsAboutEvent">
+      <soap12:operation soapAction="http://tempuri.org/GetCommentsAboutEvent" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IfUserCommentedAboutEvent">
+      <soap12:operation soapAction="http://tempuri.org/IfUserCommentedAboutEvent" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="AddComment">
       <soap12:operation soapAction="http://tempuri.org/AddComment" style="document" />
       <wsdl:input>
@@ -2327,6 +2664,60 @@
     </wsdl:operation>
     <wsdl:operation name="DeleteComment">
       <soap12:operation soapAction="http://tempuri.org/DeleteComment" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTicketById">
+      <soap12:operation soapAction="http://tempuri.org/GetTicketById" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTheTickets">
+      <soap12:operation soapAction="http://tempuri.org/GetTheTickets" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomersTickets">
+      <soap12:operation soapAction="http://tempuri.org/GetCustomersTickets" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTicketsForEvent">
+      <soap12:operation soapAction="http://tempuri.org/GetTicketsForEvent" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddTicket">
+      <soap12:operation soapAction="http://tempuri.org/AddTicket" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteTicket">
+      <soap12:operation soapAction="http://tempuri.org/DeleteTicket" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

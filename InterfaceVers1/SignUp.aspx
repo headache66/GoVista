@@ -18,7 +18,6 @@
                             <h2>Sign Up</h2>
                             <hr />
                             <div class="form-container">
-                                <%--                        <asp:Label CssClass="form-label" ID="ErrorMessage" runat="server" ForeColor="Red" Visible="false"></asp:Label><br />--%>
                                 <div class="input-box">
                                     <asp:TextBox CssClass="form-textbox" ID="Nick" runat="server" Placeholder="Nick"></asp:TextBox>
                                     <asp:RequiredFieldValidator ID="rfvNick" CssClass="form-rfv" runat="server" ErrorMessage="  *" ControlToValidate="Nick"></asp:RequiredFieldValidator>
@@ -65,10 +64,13 @@
                                         ValidationExpression="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z0-9]{6,8}$">
                                     </asp:RegularExpressionValidator>
                                 </div>
-                               
+                                <div class="errorMessage-box">
+                                    <asp:Label CssClass="errormessage" ID="ErrorMessage" runat="server" Visible="false"></asp:Label>
+                                </div>
                                 <div class="button-box">
                                     <asp:Button CssClass="form-button" ID="SignUpButton" runat="server" Text="Sign Up" OnClick="SignUpButton_Click" BackColor="white" /><br />
                                 </div>
+                                
                             </div>
                         </div>
                         <div class="log-in-suggestion">
@@ -76,7 +78,6 @@
                                 <h2>Log in</h2>                            
                                 <hr />
                                 <p>If you alredy have an account, you should lod in. Please follow the Log in page.</p>
-<%--                                <asp:Button CssClass="form-button" ID="LogInButton" runat="server" Text="Log In" /><br />--%>
                                 <a  href="LogInVers2.aspx" class="a-logIn">Log In</a>
                             </div>
                         </div>

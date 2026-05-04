@@ -39,7 +39,7 @@ hr {
     background-size: cover;
     background-attachment: fixed;
     min-height: 50vh;
-    padding-bottom: 70px;
+    padding-bottom: 80px;
     /*padding: 0;*/
     margin: 0;
 }
@@ -119,14 +119,14 @@ hr {
 
 }*/
 
-    .card p {
-        font-size: 16px;
-        font-weight: 300;
-        padding: 0;
-        margin: 0;
-        align-content: center;
-        color: #6d5c66;
-    }
+.card p {
+    font-size: 16px;
+    font-weight: 300;
+    padding: 0;
+    margin: 0;
+    align-content: center;
+    color: #6d5c66;
+}
 
 .date-price-box {
     padding: 5px 0;
@@ -152,24 +152,25 @@ hr {
     margin-bottom: 10px;
 }
 
-.card button {
+.card a {
     background-color: #4c3341;
-    width: 80%;
-    display: block;
-    margin: auto;
     text-align: center;
-    padding: 10px;
+    margin: auto;
+    display: block;
+    padding:  10px 0;
+    width: 80%;
     border: none;
     border-radius: 100px;
     color: #fff;
     cursor: pointer;
     transition: 0.7s;
-    font-size: 16px;
+    font-size: 17px !important;
     font-weight: 300;
+    text-decoration: none;
     opacity: 92%;
 }
 
-.card button:hover {
+.card a:hover {
     scale: 103%;
     opacity: 100%;
 }

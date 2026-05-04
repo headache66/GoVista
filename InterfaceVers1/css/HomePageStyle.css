@@ -24,6 +24,7 @@
 
 #sec-1 {
     position: absolute;
+    top: 0;
 }
 
 .section-1 {
@@ -35,7 +36,7 @@
 
 .section-1 .container {
     margin: auto;
-    padding: 160px 0 0 0;
+    padding: 140px 0 0 0;
     height: 70vh;
 }
 
@@ -161,11 +162,12 @@
 }
 
 
-.slider-card button {
+.slider-card a {
     background-color: #4c3341;
     width: 80%;
     display: block;
     margin: auto;
+    text-decoration: none;
     text-align: center;
     padding: 10px;
     border: none;
@@ -178,7 +180,7 @@
     opacity: 92%;
 }
 
-.slider-card button:hover {
+.slider-card a:hover {
     scale: 103%;
     transform: translateY(-2px);
     box-shadow: 0px 13px 5px -7px #00000072;
@@ -194,6 +196,7 @@
     display: flex;
     justify-content: center;
     scale: 92%;
+    padding: 0 0 50px 0;
 }
 
 

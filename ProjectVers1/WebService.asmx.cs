@@ -417,9 +417,37 @@ namespace ProjectVers1
         }
 
         [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
         public List<Comment> GetTheComments()
         {
             return Comment.GetAllComments();
+        }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public List<Comment> GetUsersComments(int UserId)
+        {
+            return Comment.GetUsersComments(UserId);
+        }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public List<Comment> GetCommentsAboutEvent(int EventId, string EventType)
+        {
+            return Comment.GetCommentsAboutEvent(EventId, EventType);
+        }
+
+        [WebMethod]
+        public bool IfUserCommentedAboutEvent(int UserId, int EventId, string EventType)
+        {
+            List<Comment> list = Comment.GetCommentsAboutEvent(EventId, EventType);
+            if (list == null) return false;
+            foreach(Comment c in list)
+            {
+                if (c == null) continue;
+                if (c.User.UserId == UserId) return true;
+            }
+            return false;
         }
 
         [WebMethod]
@@ -440,6 +468,51 @@ namespace ProjectVers1
         public string DeleteComment(int CommentId)
         {
             return Comment.DeleteComment(new Comment(CommentId));
+        }
+
+        #endregion
+
+        #region Ticket
+
+        [WebMethod]
+        public Ticket GetTicketById(int TicketId)
+        {
+            return new Ticket(TicketId);
+        }
+
+        [WebMethod]
+        public List<Ticket> GetTheTickets()
+        {
+            return Ticket.GetAllTickets();
+        }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public List<Ticket> GetCustomersTickets(int CustomerId)
+        {
+            return Ticket.GetCustomersTickets(CustomerId);
+        }
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public List<Ticket> GetTicketsForEvent(int EventId, string EventType)
+        {
+            return Ticket.GetSoldTicketsOfEvent(EventId, EventType);
+        }
+
+        [WebMethod]
+        public string AddTicket(string EventType, int EventId, int CustomerId)
+        {
+
+            return Ticket.AddTicket(new Ticket(EventType, EventId, CustomerId));
+        }
+
+
+        [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public string DeleteTicket(int TicketId)
+        {
+            return Ticket.DeleteTicket(new Ticket(TicketId));
         }
 
         #endregion

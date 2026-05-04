@@ -38,20 +38,12 @@
                         <div class="form-container">
                             <h2>Sign Up</h2><hr />
                             <p>If you still don't have an account, you should sign up. Please follow the button and get to Sign Up form.</p>
-                           <%-- <asp:Button CssClass="form-button" ID="SignUpButton" runat="server" Text="Sign Up" /><br />--%>
                             <a href="SignUp.aspx" class="a-signUp">Sign Up</a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    <%--     <div>
-             <h2>Log in</h2>
-             <asp:Label ID="ErrorMessage" runat="server" ForeColor="Red" Visible="false"></asp:Label>
-             <asp:Textbox ID="Email" runat="server" Placeholder="Email"></asp:Textbox>
-             <asp:Textbox ID="Password" runat="server" Placeholder="Password"></asp:Textbox>
-             <asp:Textbox ID="Textbox1" runat="server" Placeholder="Password"></asp:Textbox>
-         </div>--%>
     </form>
 </body>
 </html>

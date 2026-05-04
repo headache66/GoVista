@@ -18,6 +18,27 @@ html, * {
     margin: 0;
 }
 
+.h-p-but {
+    z-index: 3;
+    position: fixed;
+    outline: none;
+    text-decoration: none;
+    padding: 12px 45px 12px 45px;
+    text-align: center;
+    border-radius: 300px;
+    background-color: #4c3341;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.7s;
+    bottom: 50px !important;
+    right: 30px !important;
+}
+
+.h-p-but:hover {
+    scale: 105%;
+}
+
 .admin-panel {
     width: 200px;
     padding: 0 5px;

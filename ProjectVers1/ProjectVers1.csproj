@@ -82,6 +82,7 @@
     <Compile Include="App_Code\MyUser.cs" />
     <Compile Include="App_Code\Place.cs" />
     <Compile Include="App_Code\QuestRoom.cs" />
+    <Compile Include="App_Code\Ticket.cs" />
     <Compile Include="App_Code\Visa.cs" />
     <Compile Include="DTO\QuestRoomDto.cs" />
     <Compile Include="Global.asax.cs">

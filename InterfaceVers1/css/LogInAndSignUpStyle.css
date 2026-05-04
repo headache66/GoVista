@@ -1,5 +1,4 @@
 ﻿body {
-    
     padding: 0;
     margin: 0;
 }
@@ -11,9 +10,9 @@ html, * {
 
 /*100vh = 695px*/
 .main-section {
-    height: 505px;
+    height: 100vh;
     width: 100%;
-    padding: 90px 0 100px 0;
+    
     display: flex;
     justify-content: center;
     background-image: url("/img/bg3.jpg");
@@ -24,6 +23,7 @@ html, * {
     width: 1200px;
     display: flex;
     justify-content: center;
+    height: min-content !important;
 }
 
 .sign-up-or-log-in-from {
@@ -31,7 +31,7 @@ html, * {
     border-radius: 20px;
     display: flex;
     justify-content: space-between;
-    box-shadow: 15px 15px 20px 15px #363636;
+    box-shadow: 15px 15px 20px 15px #55454ed9;
 }
 
 
@@ -112,7 +112,7 @@ html, * {
     border-radius: 300px;
     background-color: #fff; /*
     box-shadow: 0px -5px 5px 3px #bdbdbd inset;*/
-    color: #bdbdbd;
+    color: #6d5c66;
     font-size: 16px;
 }
 
@@ -307,4 +307,55 @@ a {
 a:hover {
     scale: 110%;
 
+}
+
+/*Customer Form*/
+
+.customer-info-form {
+    width: 350px;
+    padding: 30px 20px 20px 20px !important;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 15px 15px 20px 15px #55454ed9;
+    scale: 100%;
+    height: min-content;
+}
+
+.customer-info-form h2 {
+    color: #55454e;
+    text-align: center;
+    font-size: 28px;
+}
+
+.customer-info-form hr {
+    color: #55454e;
+    border: 1px solid #55454e;
+    width: 250px;
+    padding: 0;
+    margin: 10px auto 20px auto;
+}
+
+.customer-info-form .button-box {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 0 0 20px 0;
+}
+
+.customer-info-form .form-button {
+    outline: none;
+    width: 200px;
+    padding: 14px 15px 12px 15px;
+    margin-top: 20px;
+    border: 2px solid #55454e;
+    border-radius: 300px;
+    background-color: #fff;
+    color: #55454e;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.7s;
+}
+
+.customer-info-form .form-button:hover {
+    scale: 110%;
 }

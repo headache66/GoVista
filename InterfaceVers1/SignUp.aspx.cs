@@ -38,30 +38,12 @@ namespace InterfaceVers1
                 return;
             }
 
-            //Services.MyUser check = new Services.MyUser();
-            //check = ws.GetUserByEmail(email);
-            //if (check!= null)
-            //{
-            //    ErrorMessage.Text = "You already have an account on this email. You should Log in";
-            //    ErrorMessage.Visible = true;
-            //    return;
-            //}
-
-            //bool s = (password.Any(char.IsDigit) && password.Any(char.IsLower) && password.Any(char.IsUpper) && password.Length == 6);
-            //if (!s)
-            //{
-            //    ErrorMessage.Text = "Password must contain 6 symbols: numbers, small and capital letters";
-            //    ErrorMessage.Visible = true;
-            //    return;
-            //}
-
-            //bool isValid = (phonenum.Length == 10 && phonenum.All(char.IsDigit));
-            //if (!isValid)
-            //{
-            //    ErrorMessage.Text = "Phone number must contain 10 numbers with no space between";
-            //    ErrorMessage.Visible = true;
-            //    return;
-            //}
+            if (ws.GetUserByEmail(email) != null)
+            {
+                ErrorMessage.Text = "There is alredy account using this email. Sign Up or check your email adress.";
+                ErrorMessage.Visible = true;
+                return;
+            }
 
             Services.MyUser user = new Services.MyUser();
             string isRegistered = ws.AddUser(nick, password, email, phonenum, 0);

@@ -13,7 +13,6 @@ namespace ProjectVers1.App_Code
 
         public int CommentId { get; set; }
         public DateTime CommentDate { get; set; }
-        public int UserId { get; set; }
         public MyUser User { get; set; }
         public string CommentContent { get; set; }
         public int CommentStars { get; set; }
@@ -141,6 +140,22 @@ namespace ProjectVers1.App_Code
         public static List<Comment> GetAllComments()
         {
             string sql = $"select * from tbComment";
+            return GetCommentsBySql(sql);
+        }
+
+        public static List<Comment> GetUsersComments(int UserId)
+        {
+            string sql = $"select * from tbComment where UserId = {UserId}";
+            return GetCommentsBySql(sql);
+        }
+
+        public static List<Comment> GetCommentsAboutEvent(int EventId, string EventType)
+        {
+            string sql = "";
+            if (EventType == "concert") sql = $"select * from tbComment where ConcertId = {EventId}";
+            if (EventType == "qr") sql = $"select * from tbComment where QRId = {EventId}";
+            if (EventType == "event") sql = $"select * from tbComment where EventId = {EventId}";
+            if (sql == "") return null;
             return GetCommentsBySql(sql);
         }
 

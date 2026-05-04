@@ -68,17 +68,23 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="AdminUsers.aspx" />
-    <Content Include="img\bg-Catalog-2.png" />
+    <Content Include="css\EventDetailsStyle.css" />
+    <Content Include="css\ProfilePageStyle.css" />
+    <Content Include="CustomerForm.aspx" />
+    <Content Include="EventDetails.aspx" />
     <Content Include="img\bg-Catalog-3.png" />
     <Content Include="img\bg-Catalog.png" />
     <Content Include="img\bg-header-catalog.png" />
     <Content Include="img\go.png" />
     <Content Include="img\logo-1.png" />
     <Content Include="img\logo-2.png" />
+    <Content Include="ProfileComment.aspx" />
+    <Content Include="ProfileCustomer.aspx" />
+    <Content Include="ProfileHomePage.aspx" />
+    <Content Include="ProfileTicket.aspx" />
     <Content Include="script\CatalogPageScript.js" />
     <Content Include="CatalogPageVers2.aspx" />
     <Content Include="css\CatalogPageStyleVers2.css" />
-    <Content Include="css\CatalogPageStyle.css" />
     <Content Include="css\HomePageStyle.css" />
     <Content Include="css\LogInAndSignUpStyle.css" />
     <Content Include="css\MasterAdminStyle.css" />
@@ -115,8 +121,11 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
+    <Content Include="script\ProfileCommentsScript.js" />
+    <Content Include="script\EventDetailsScript.js" />
     <Content Include="script\HomeScript.js" />
     <Content Include="script\MasterScript.js" />
+    <Content Include="script\ProfileTicketsScript.js" />
     <Content Include="SignUp.aspx" />
     <Content Include="Web References\Services\Comment.datasource">
       <DependentUpon>Reference.map</DependentUpon>
@@ -149,6 +158,9 @@
     <Content Include="Web References\Services\Visa.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </Content>
+    <Content Include="Web References\Services\Ticket.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
     <None Include="Web References\Services\WebService.disco" />
     <Content Include="Web.config" />
     <None Include="Web References\Services\WebService.wsdl" />
@@ -167,6 +179,20 @@
     </Compile>
     <Compile Include="CatalogPageVers2.aspx.designer.cs">
       <DependentUpon>CatalogPageVers2.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CustomerForm.aspx.cs">
+      <DependentUpon>CustomerForm.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CustomerForm.aspx.designer.cs">
+      <DependentUpon>CustomerForm.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="EventDetails.aspx.cs">
+      <DependentUpon>EventDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="EventDetails.aspx.designer.cs">
+      <DependentUpon>EventDetails.aspx</DependentUpon>
     </Compile>
     <Compile Include="HomePage.aspx.cs">
       <DependentUpon>HomePage.aspx</DependentUpon>
@@ -195,6 +221,34 @@
     </Compile>
     <Compile Include="MasterPage.Master.designer.cs">
       <DependentUpon>MasterPage.Master</DependentUpon>
+    </Compile>
+    <Compile Include="ProfileComment.aspx.cs">
+      <DependentUpon>ProfileComment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ProfileComment.aspx.designer.cs">
+      <DependentUpon>ProfileComment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ProfileCustomer.aspx.cs">
+      <DependentUpon>ProfileCustomer.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ProfileCustomer.aspx.designer.cs">
+      <DependentUpon>ProfileCustomer.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ProfileHomePage.aspx.cs">
+      <DependentUpon>ProfileHomePage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ProfileHomePage.aspx.designer.cs">
+      <DependentUpon>ProfileHomePage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ProfileTicket.aspx.cs">
+      <DependentUpon>ProfileTicket.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ProfileTicket.aspx.designer.cs">
+      <DependentUpon>ProfileTicket.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Settings.Designer.cs">
