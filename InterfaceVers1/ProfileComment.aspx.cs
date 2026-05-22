@@ -18,9 +18,6 @@ namespace InterfaceVers1
                 if (Session["User"] != null)
                 {
                     MyUser user = (MyUser)Session["User"];
-                    lblNick.Text = user.UserNick;
-                    lblEmail.Text = user.UserEmail;
-                    lblPhoneNum.Text = user.UserPhoneNum;
                     hfUserId.Value = user.UserId.ToString();
                 }
                 else

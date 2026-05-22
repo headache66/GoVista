@@ -373,90 +373,6 @@
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:element name="GetVisaById">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="VisaId" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetVisaByIdResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="GetVisaByIdResult" type="tns:Visa" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:complexType name="Visa">
-        <s:sequence>
-          <s:element minOccurs="1" maxOccurs="1" name="VisaId" type="s:int" />
-          <s:element minOccurs="0" maxOccurs="1" name="VisaCardNum" type="s:string" />
-          <s:element minOccurs="1" maxOccurs="1" name="VisaCardDate" type="s:dateTime" />
-          <s:element minOccurs="0" maxOccurs="1" name="Customer" type="tns:Customer" />
-        </s:sequence>
-      </s:complexType>
-      <s:element name="GetTheVisas">
-        <s:complexType />
-      </s:element>
-      <s:element name="GetTheVisasResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="GetTheVisasResult" type="tns:ArrayOfVisa" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:complexType name="ArrayOfVisa">
-        <s:sequence>
-          <s:element minOccurs="0" maxOccurs="unbounded" name="Visa" nillable="true" type="tns:Visa" />
-        </s:sequence>
-      </s:complexType>
-      <s:element name="AddVisa">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="VisaCardNum" type="s:string" />
-            <s:element minOccurs="1" maxOccurs="1" name="VisaCardDate" type="s:dateTime" />
-            <s:element minOccurs="1" maxOccurs="1" name="CustomerId" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="AddVisaResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="AddVisaResult" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="UpdateVisa">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="VisaId" type="s:int" />
-            <s:element minOccurs="0" maxOccurs="1" name="VisaCardNum" type="s:string" />
-            <s:element minOccurs="1" maxOccurs="1" name="VisaCardDate" type="s:dateTime" />
-            <s:element minOccurs="1" maxOccurs="1" name="CustomerId" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="UpdateVisaResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="UpdateVisaResult" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="DeleteVisa">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="VisaId" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="DeleteVisaResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="DeleteVisaResult" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
       <s:element name="GetEventById">
         <s:complexType>
           <s:sequence>
@@ -1170,36 +1086,6 @@
   <wsdl:message name="DeletePlaceSoapOut">
     <wsdl:part name="parameters" element="tns:DeletePlaceResponse" />
   </wsdl:message>
-  <wsdl:message name="GetVisaByIdSoapIn">
-    <wsdl:part name="parameters" element="tns:GetVisaById" />
-  </wsdl:message>
-  <wsdl:message name="GetVisaByIdSoapOut">
-    <wsdl:part name="parameters" element="tns:GetVisaByIdResponse" />
-  </wsdl:message>
-  <wsdl:message name="GetTheVisasSoapIn">
-    <wsdl:part name="parameters" element="tns:GetTheVisas" />
-  </wsdl:message>
-  <wsdl:message name="GetTheVisasSoapOut">
-    <wsdl:part name="parameters" element="tns:GetTheVisasResponse" />
-  </wsdl:message>
-  <wsdl:message name="AddVisaSoapIn">
-    <wsdl:part name="parameters" element="tns:AddVisa" />
-  </wsdl:message>
-  <wsdl:message name="AddVisaSoapOut">
-    <wsdl:part name="parameters" element="tns:AddVisaResponse" />
-  </wsdl:message>
-  <wsdl:message name="UpdateVisaSoapIn">
-    <wsdl:part name="parameters" element="tns:UpdateVisa" />
-  </wsdl:message>
-  <wsdl:message name="UpdateVisaSoapOut">
-    <wsdl:part name="parameters" element="tns:UpdateVisaResponse" />
-  </wsdl:message>
-  <wsdl:message name="DeleteVisaSoapIn">
-    <wsdl:part name="parameters" element="tns:DeleteVisa" />
-  </wsdl:message>
-  <wsdl:message name="DeleteVisaSoapOut">
-    <wsdl:part name="parameters" element="tns:DeleteVisaResponse" />
-  </wsdl:message>
   <wsdl:message name="GetEventByIdSoapIn">
     <wsdl:part name="parameters" element="tns:GetEventById" />
   </wsdl:message>
@@ -1486,26 +1372,6 @@
     <wsdl:operation name="DeletePlace">
       <wsdl:input message="tns:DeletePlaceSoapIn" />
       <wsdl:output message="tns:DeletePlaceSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="GetVisaById">
-      <wsdl:input message="tns:GetVisaByIdSoapIn" />
-      <wsdl:output message="tns:GetVisaByIdSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="GetTheVisas">
-      <wsdl:input message="tns:GetTheVisasSoapIn" />
-      <wsdl:output message="tns:GetTheVisasSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="AddVisa">
-      <wsdl:input message="tns:AddVisaSoapIn" />
-      <wsdl:output message="tns:AddVisaSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="UpdateVisa">
-      <wsdl:input message="tns:UpdateVisaSoapIn" />
-      <wsdl:output message="tns:UpdateVisaSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="DeleteVisa">
-      <wsdl:input message="tns:DeleteVisaSoapIn" />
-      <wsdl:output message="tns:DeleteVisaSoapOut" />
     </wsdl:operation>
     <wsdl:operation name="GetEventById">
       <wsdl:input message="tns:GetEventByIdSoapIn" />
@@ -1833,51 +1699,6 @@
     </wsdl:operation>
     <wsdl:operation name="DeletePlace">
       <soap:operation soapAction="http://tempuri.org/DeletePlace" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetVisaById">
-      <soap:operation soapAction="http://tempuri.org/GetVisaById" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetTheVisas">
-      <soap:operation soapAction="http://tempuri.org/GetTheVisas" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="AddVisa">
-      <soap:operation soapAction="http://tempuri.org/AddVisa" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="UpdateVisa">
-      <soap:operation soapAction="http://tempuri.org/UpdateVisa" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="DeleteVisa">
-      <soap:operation soapAction="http://tempuri.org/DeleteVisa" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -2376,51 +2197,6 @@
     </wsdl:operation>
     <wsdl:operation name="DeletePlace">
       <soap12:operation soapAction="http://tempuri.org/DeletePlace" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetVisaById">
-      <soap12:operation soapAction="http://tempuri.org/GetVisaById" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetTheVisas">
-      <soap12:operation soapAction="http://tempuri.org/GetTheVisas" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="AddVisa">
-      <soap12:operation soapAction="http://tempuri.org/AddVisa" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="UpdateVisa">
-      <soap12:operation soapAction="http://tempuri.org/UpdateVisa" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="DeleteVisa">
-      <soap12:operation soapAction="http://tempuri.org/DeleteVisa" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

@@ -36,9 +36,7 @@ namespace InterfaceVers1
                         lblErrorMessage.Text = "Fill in the customer information to buy your first ticket!";
                         btnCustomerInformation.Visible = true;
                     }
-                    lblNick.Text = user.UserNick;
-                    lblEmail.Text = user.UserEmail;
-                    lblPhoneNum.Text = user.UserPhoneNum;
+                    hfUserId.Value = user.UserId.ToString();
                 }
                 else
                 {

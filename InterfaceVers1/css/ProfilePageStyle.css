@@ -14,6 +14,7 @@
     padding-top: 120px;
     display: flex;
     justify-content: space-between;
+    padding-bottom: 30px;
 }
 
 .content-box {
@@ -55,6 +56,11 @@
     transform: rotate(90deg);
     height: 0px;
     width: 30px;
+}
+
+profile-box {
+    width: 300px;
+    height: min-content;
 }
 
 .profile-card {
@@ -120,6 +126,70 @@
 }
 
 .but:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 13px 5px -7px #55454ec0;
+    scale: 103%;
+}
+
+.change-form {
+    width: 300px;
+    padding: 35px 30px;
+    background: #6d5c66;
+    border-radius: 5px;
+    box-shadow: 20px 18px 18px -3px #55454ed9;
+    height: min-content;
+    margin: 20px 0 40px 0;
+}
+
+.change-form h4 {
+    text-align: center;
+    font-size: 30px;
+    color: #fff;
+    margin: 0 0 20px 0;
+    padding: 0;
+}
+
+.change-form input {
+    background: #fff;
+    border-radius: 100px;
+    border: none;
+    padding: 10px 15px;
+    font-size: 16px;
+    width: 270px;
+    margin: 0 0 10px 0;
+    color: #4c3341;
+}
+
+.change-form input::placeholder {
+    color: #6d5c66;
+    font-size: 16px;
+}
+
+.change-form input:focus {
+    outline: none;
+}
+
+.change-form p {
+    color: #fff;
+    font-size: 17px;
+}
+
+.change-form button {
+    background-color: #4c3341;
+    display: block;
+    text-align: center;
+    padding: 12px 50px;
+    margin: auto;
+    border: none;
+    margin-top: 15px;
+    border-radius: 500px;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.7s;
+    font-size: 18px;
+}
+
+.change-form button:hover {
     transform: translateY(-2px);
     box-shadow: 0px 13px 5px -7px #55454ec0;
     scale: 103%;

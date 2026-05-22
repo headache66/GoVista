@@ -73,7 +73,7 @@
                         <asp:Button ID="btnBook" CssClass="b-t-button" runat="server" Text="Book a ticket for free" OnClick="btnBookTicket_Click"  />
                     </div>
                     <div class="message-box">
-                       <h6><asp:Label ID="lblmessage" runat="server"></asp:Label></h6>
+                       <h5><asp:Label ID="lblmessage" runat="server"></asp:Label></h5>
                     </div>
                 </div>
                 <div class="comments-block" id="comments-block">

@@ -14,23 +14,14 @@
 .header-sec h4 {
     padding: 0px;
     margin: auto;
-    color: #4c3341;
+    color: #55454e;
     text-align: center;
     line-height: 30px;
     font-weight: 600;
     font-size: 22px;
-    max-width: 900px;
+    max-width: 950px;
 }
 
-hr {
-    border: 2px solid #4c3341;
-    border-radius: 10px;
-    background-color: #4c3341;
-    width: 300px;
-    padding: 0;
-    margin: 15px auto;
-    display: none;
-}
 
 .main-sec {
    /* display: flex;
@@ -51,7 +42,7 @@ hr {
 .sort-menu {
     /*display: flex;
     justify-content: space-between;*/
-    /*width: 600px;*/
+    width: 100%;
     margin-top: -140px;
     /*margin: auto;*/
 }
@@ -69,6 +60,38 @@ hr {
     transition: 0.7s;
     font-size: 18px;
     font-weight: 300;
+}
+
+.sort-menu .input-box {
+    float: right;
+
+}
+
+.sort-menu .input-box input {
+    padding: 12px 15px;
+    border: none;
+    border-radius: 5px 0 0 5px;
+    background: #fff;
+    color: #55454e;
+    width: 378px;
+    font-size: 18px;
+    margin: 0;
+    margin-right: -5px !important;
+}
+
+.sort-menu .input-box input::placeholder {
+    color: #6d5c66;
+}
+
+.sort-menu .input-box input:focus {
+    outline: none;
+}
+
+.sort-menu .input-box button {
+    padding: 12px 25px !important;
+    margin: 0 !important;
+    border-radius: 0 5px 5px 0 !important;
+
 }
 
 #cardsContainer {

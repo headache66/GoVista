@@ -75,6 +75,7 @@ namespace ProjectVers1
         }
 
         [WebMethod]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
         public string UpdateUser(int UserId, string UserNick, string UserPassword, string UserEmail, string UserPhoneNum, int UserPermission)
         {
             MyUser finalUser = new MyUser(UserId, UserNick, UserPassword, UserEmail, UserPhoneNum, UserPermission);

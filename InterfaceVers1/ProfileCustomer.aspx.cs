@@ -20,9 +20,10 @@ namespace InterfaceVers1
                 if (Session["User"] != null)
                 {
                     MyUser user = (MyUser)Session["User"];
-                    lblNick.Text = user.UserNick;
-                    lblEmail.Text = user.UserEmail;
-                    lblPhoneNum.Text = user.UserPhoneNum;
+                    //lblNick.Text = user.UserNick;
+                    //lblEmail.Text = user.UserEmail;
+                    //lblPhoneNum.Text = user.UserPhoneNum;
+                    hfUserId.Value = user.UserId.ToString();
                     if (ws.GetCustomerByUserId(user.UserId) != null)
                     {
                         Customer customer = ws.GetCustomerByUserId(user.UserId);

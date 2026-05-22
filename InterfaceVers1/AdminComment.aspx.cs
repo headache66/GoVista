@@ -62,8 +62,6 @@ namespace InterfaceVers1
             LoadComments();
         }
 
-
-        // Delete user
         protected void lvComments_ItemDeleting(object sender, System.Web.UI.WebControls.ListViewDeleteEventArgs e)
         {
             int id = (int)e.Keys["CommentId"];

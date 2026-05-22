@@ -24,6 +24,7 @@
             <a href="AdminConcert.aspx">Concert</a>
             <a href="AdminQuestRoom.aspx">Quest Room</a>
             <a href="AdminPlace.aspx">Place</a>
+            <a href="AdminTicket.aspx">Ticket</a>
         </div>
     </div>
     <a href="HomePage.aspx" class="h-p-but">Home Page</a>

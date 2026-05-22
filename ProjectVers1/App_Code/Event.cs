@@ -16,7 +16,6 @@ namespace ProjectVers1.App_Code
         public string EventName { get; set; }
         public int EventPrice { get; set; }
         public Place Place { get; set; }
-        //public int PlaceId { get; set; }
         public DateTime EventDate { get; set; }
         public string EventDescription { get; set; }
         public string EventImage { get; set; }

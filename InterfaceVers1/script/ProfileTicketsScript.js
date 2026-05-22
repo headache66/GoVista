@@ -1,25 +1,25 @@
 ﻿const tb = document.getElementById("tickets-block");
-const SERVICE_URL = "http://localhost:44352/WebService.asmx";
+//const SERVICE_URL = "http://localhost:44352/WebService.asmx";
 
 var customerid = document.getElementById(hfCustomer).value;
 
 //service connection
-function callService(method, body, onDone) {
-    fetch(`${SERVICE_URL}/${method}`, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json; charset=utf-8"
-        },
-        credentials: "include",
-        body: JSON.stringify(body)
-    })
-        .then(r => {
-            if (!r.ok) throw new Error(r.status);
-            return r.json();
-        })
-        .then(data => onDone && onDone(data.d))
-        .catch(err => console.error(method, err));
-}
+//function callService(method, body, onDone) {
+//    fetch(`${SERVICE_URL}/${method}`, {
+//        method: "POST",
+//        headers: {
+//            "Content-Type": "application/json; charset=utf-8"
+//        },
+//        credentials: "include",
+//        body: JSON.stringify(body)
+//    })
+//        .then(r => {
+//            if (!r.ok) throw new Error(r.status);
+//            return r.json();
+//        })
+//        .then(data => onDone && onDone(data.d))
+//        .catch(err => console.error(method, err));
+//}
 
 function loadTickets() {
 
